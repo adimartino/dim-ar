@@ -444,6 +444,15 @@ textarea{min-height:120px;resize:vertical}
 footer{border-top:1px solid var(--line);padding-block:20px 88px;color:var(--muted)}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
 
+
+/* Menos scroll en mobile: casos y planes como carrusel horizontal */
+.proc[hidden],.fut[hidden],#band2[hidden]{display:none!important}
+@media (max-width:699px){
+  .cases,.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left)));padding-inline:max(16px,env(safe-area-inset-left));padding-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cases::-webkit-scrollbar,.plans::-webkit-scrollbar{display:none}
+  .cases>.case,.plans>.plan{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+  .case.feat{flex-direction:column}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -455,7 +464,6 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20p
     <nav class="links" aria-label="Principal">
       <a href="#trabajos" data-i="nWork">trabajos</a>
       <a href="#metricas" data-i="nMet">métricas</a>
-      <a href="#proceso" data-i="nProc">proceso</a>
       <a href="#servicios" data-i="nServ">servicios</a>
       <a href="#faq" data-i="nFaq">preguntas</a>
     </nav>
@@ -553,7 +561,8 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20p
   </div>
 </section>
 
-<div class="band" id="band2" aria-hidden="true"></div>
+
+<div class="band" id="band2" aria-hidden="true" hidden></div>
 
 <section class="meas" id="metricas">
   <div class="in">
@@ -571,7 +580,7 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20p
   </div>
 </section>
 
-<section class="proc" id="proceso">
+<section class="proc" id="proceso" hidden>
   <div class="in">
     <div class="head">
       <h2 data-h="procT"></h2>
@@ -594,7 +603,7 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20p
 </section>
 
 
-<section class="fut" id="futuro">
+<section class="fut" id="futuro" hidden>
   <div class="in">
     <div class="head">
       <h2 data-h="fT"></h2>
