@@ -1,206 +1,1108 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dim.ar | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="icon" type="imagenes/favicon" href="/imagenes/favicon.png" />
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-P2V7XMP98Y"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.png">
+<title>dim•ar diseño</title>
+<meta name="description" content="Sitio de servicios de diseño web y branding de un diseñador independiente en Buenos Aires, en español e inglés: licenciado en diseño, más de cinco años en un e-commerce grande. Casos, método de medición, servicios y contacto.">
 
-  gtag('config', 'G-P2V7XMP98Y');
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: nav fija; hero con promesa de facturación + ficha de credenciales; argumento IA vs diseñador con demo de orden; casos abiertos en una hoja sin salir del sitio; planes; proceso; FAQ; contacto que arma un brief copiable. */
+:root{
+  --bg:#ffffff; --fg:#151515; --muted:#5b5b55; --line:#151515; --soft:rgba(21,21,21,.16);
+  --card:#ffffff; --tint:#f6f5f1; --pink:#f76693; --orange:#f65c00; --on-pink:#151515;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gutr:max(16px,env(safe-area-inset-right,0px));
+  --nav:64px;
+  color-scheme:light;
+}
 
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px)}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+.in{width:100%;max-width:1200px;margin-inline:auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.lab{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.pk{color:var(--pink);font-style:normal}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{height:var(--nav);display:flex;align-items:center;gap:14px}
+.logo{font:800 1.5rem/1 var(--display);letter-spacing:-.07em;display:flex;align-items:baseline;gap:8px;margin-right:auto}
+.logo i{font-style:normal;color:var(--pink)}
+.logo img{display:block;width:40px;height:40px}
+.logo{align-items:center}
+.logo small{font:500 .6875rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.links{display:none;gap:24px}
+.links a{font-size:.8125rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.links a:hover{color:var(--pink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:100px;padding:3px}
+.lang button{border:0;background:none;border-radius:100px;padding:5px 10px;font-size:.75rem;font-weight:700;letter-spacing:.06em;min-height:30px}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:100px;border:1px solid var(--line);padding:12px 22px;min-height:46px;font-size:.8125rem;font-weight:600;letter-spacing:.04em;background:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--fg);color:#fff}
+.btn.pink{background:var(--pink);color:var(--on-pink);border-color:var(--on-pink)}
+.btn.pink:hover{background:var(--fg);color:#fff}
+.btn.dark{background:var(--fg);color:#fff}
+.btn.dark:hover{background:var(--pink);color:var(--on-pink)}
+.nav .btn{display:none}
+@media (min-width:760px){.nav .btn{display:inline-flex}}
+@media (min-width:1080px){.links{display:flex}}
+
+/* HERO */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;gap:40px;align-items:center}
+.hero h1{font:800 clamp(2.5rem,9.6vw,5.6rem)/.96 var(--display);letter-spacing:-.055em;margin:0 0 22px}
+.hero .sub{font-size:clamp(1.0625rem,2.3vw,1.25rem);line-height:1.5;max-width:34em;color:var(--muted)}
+.hero .sub b{color:var(--fg);font-weight:500}
+.hero .sub{display:grid;gap:14px;font-size:1rem;line-height:1.55}
+.hero .sub .s1{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.35;color:var(--fg);font-weight:500}
+.hero .sub .s4{color:var(--fg);font-weight:700}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (min-width:960px){.hero .in{grid-template-columns:1.1fr .9fr;gap:56px}}
+
+.ficha{border:1px solid var(--line);background:var(--tint)}
+.ficha-head{padding:18px 20px;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.ficha-head .lab{color:var(--muted)}
+.ficha-head b{font:800 1.6rem/1.1 var(--display);letter-spacing:-.04em}
+.ficha-head span:last-child{font-size:.9375rem;color:var(--muted)}
+.ficha ul li{display:grid;gap:3px;padding:15px 20px;border-bottom:1px solid var(--soft)}
+.ficha ul li:last-child{border-bottom:0}
+.ficha ul b{font-weight:700;font-size:1rem;line-height:1.3}
+.ficha ul span{font-size:.875rem;color:var(--muted);line-height:1.4}
+
+/* ARGUMENT */
+.arg{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.arg h2{font:800 clamp(2.1rem,6.6vw,4.2rem)/1 var(--display);letter-spacing:-.05em;max-width:16em}
+.arg .lead{margin-top:22px;max-width:40em;color:var(--muted);font-size:1.0625rem}
+.stmt{margin-top:26px;display:grid;gap:16px;max-width:46em}
+.stmt h3{font:800 clamp(2rem,6.4vw,3.4rem)/1 var(--display);letter-spacing:-.05em}
+.stmt p{font-size:1.0625rem;line-height:1.55}
+.stmt .stl{font:800 clamp(1.3rem,3.6vw,1.75rem)/1.2 var(--display);letter-spacing:-.03em}
+.stmt .chips li{border:0;padding:0;background:none}
+.stmt .chips button{border:1px solid var(--fg);border-radius:100px;padding:7px 14px;background:#fff;font-weight:700;font-size:.8125rem;min-height:42px;transition:background .2s,color .2s}
+.stmt .chips button::after{content:" +";font-weight:400}
+.stmt .chips button:hover{background:var(--tint)}
+.stmt .chips button[aria-expanded="true"]{background:var(--fg);color:#fff}
+.stmt .chips button[aria-expanded="true"]::after{content:" −"}
+.tiph{font-size:.875rem!important;color:var(--muted);margin-bottom:-6px}
+.tip{border:1px solid var(--line);background:#fff;display:grid}
+.tip[hidden]{display:none}
+.tip-v{background:var(--tint);background-image:linear-gradient(rgba(21,21,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.05) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--line);padding:16px;display:grid;place-items:center}
+.tip-v svg{width:100%;max-width:260px;height:auto;max-height:110px;display:block}
+.tip-b{padding:16px 18px 18px;display:grid;gap:6px;align-content:center}
+.tip-b h4{margin:0;font:800 1.5rem/1.05 var(--display);letter-spacing:-.04em}
+.tip-b p{color:var(--muted);font-size:1rem}
+@media (min-width:640px){.tip{grid-template-columns:.8fr 1.2fr}.tip-v{border-bottom:0;border-right:1px solid var(--line)}}
+@media (prefers-reduced-motion:no-preference){.tip.pop{animation:rise .4s cubic-bezier(.2,.75,.1,1) both}}
+.st2{display:grid;gap:14px;color:var(--muted)}
+.stmt .stq{font:800 clamp(1.3rem,3.6vw,1.75rem)/1.2 var(--display);letter-spacing:-.03em;border-top:1px solid var(--fg);padding-top:16px}
+@media (min-width:760px){.st2{grid-template-columns:1fr 1fr;gap:32px}}
+.stmt .chips li{background:#fff;border-color:var(--fg);font-weight:700}
+.dh{margin-top:56px;display:grid;gap:8px;max-width:40em}
+.dh h3{font:800 clamp(1.7rem,5vw,2.6rem)/1.02 var(--display);letter-spacing:-.045em}
+.dh p{color:var(--muted)}
+.mdemo{margin-top:18px;border:1px solid var(--line);max-width:760px;background:#fff}
+.md-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:100px;padding:3px}
+.seg button{border:0;background:none;border-radius:100px;padding:7px 15px;font-size:.8125rem;font-weight:700;min-height:38px;transition:background-color .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.md-stage{display:none;background:var(--tint);overflow:hidden}
+[data-ex="shop"] .st-shop{display:grid}
+[data-ex="plan"] .st-plan{display:block}
+.md-img{position:relative;height:110px;background:#e4e2dc;border-bottom:1px solid var(--soft);overflow:hidden}
+.md-img::before{content:"";position:absolute;left:50%;top:54%;width:52%;height:38%;transform:translate(-50%,-50%) skewX(-12deg);background:#cfccc4;border-radius:60% 40% 14% 14%/70% 60% 14% 14%}
+.md-info{position:relative;padding:18px 16px 20px;display:grid;gap:8px;justify-items:start;align-content:center}
+@media (min-width:640px){.st-shop{grid-template-columns:.7fr 1.3fr}.md-img{height:auto;min-height:230px;border-bottom:0;border-right:1px solid var(--soft)}.md-info{padding:26px 28px}}
+.tg,.t,.pr,.ds{transition:font-size .6s,font-weight .6s,color .6s,background-color .6s,border-color .6s,padding .6s,transform .6s,letter-spacing .6s}
+.t{font-family:var(--display);letter-spacing:-.02em;font-size:1.05rem;font-weight:600;line-height:1.1}
+.pr{font-size:.8rem;font-weight:400;color:var(--muted)}
+.ds{font-size:1rem;line-height:1.35;color:var(--fg)}
+.ds li{font-weight:700;padding-block:2px;transition:opacity .5s,max-height .6s,padding .6s;max-height:2.4em;overflow:hidden}
+.tg{display:inline-block;background:#ffd23f;color:#c40000;font-weight:800;font-size:.95rem;padding:6px 12px;transform:rotate(-3deg)}
+[data-state="order"] .tg{background:transparent;border:1px solid #151515;color:#151515;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px;transform:none}
+[data-state="order"] .t{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:800;letter-spacing:-.045em}
+[data-state="order"] .pr{font:800 1.45rem/1 var(--display);letter-spacing:-.04em;color:var(--fg)}
+[data-state="order"] .ds{font-size:.9375rem;color:var(--muted)}
+[data-state="order"] .ds li{font-weight:400}
+[data-state="order"] .ds li.ex{max-height:0;opacity:0;padding-block:0}
+.md-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.mb{display:inline-block;font-weight:700;line-height:1.1;border:2px solid;color:#151515;white-space:nowrap;overflow:hidden;max-width:260px;transition:background-color .6s,border-color .6s,color .6s,border-radius .6s,padding .6s,font-size .6s,transform .6s,max-width .6s,opacity .5s,margin .6s}
+.b1{background:#f65c00;border-color:#f65c00;color:#fff;border-radius:4px;font-size:.85rem;padding:12px 16px;transform:rotate(-2deg)}
+.b2{background:#f76693;border-color:#f76693;border-radius:0;font-size:.78rem;padding:9px 12px;transform:rotate(1.5deg)}
+.b3{background:#2e7df6;border-color:#2e7df6;color:#fff;border-radius:100px;font-size:.9rem;padding:8px 13px}
+.b4{background:#7bd88f;border-color:#7bd88f;border-radius:12px;font-size:.7rem;padding:14px 11px;transform:rotate(-1deg)}
+.nz{position:absolute;font-weight:800;transition:transform .6s,opacity .5s}
+.nz1{right:8%;top:10%;background:#ffd23f;color:#c40000;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:.8rem;transform:rotate(12deg)}
+.nz2{left:8%;bottom:12%;background:#8e5bff;color:#fff;padding:5px 10px;font-size:.72rem;transform:rotate(-6deg)}
+.st-plan .nz2{left:auto;right:5%;top:92px;bottom:auto}
+[data-state="order"] .b1{background:#f76693;border-color:#151515;color:#151515;border-radius:100px;font-size:1rem;padding:14px 28px;transform:none}
+[data-state="order"] .b2{background:transparent;border-color:#151515;color:#151515;border-radius:100px;font-size:.875rem;padding:10px 18px;transform:none}
+[data-state="order"] .b3{max-width:0;padding-inline:0;margin-left:-8px;opacity:0;border-width:0;transform:none}
+[data-state="order"] .b4{max-width:0;padding-inline:0;margin-left:-8px;opacity:0;border-width:0;transform:none}
+[data-state="order"] .st-shop .b3{max-width:260px;padding:10px 4px;margin:0;opacity:1;background:transparent;border-color:transparent;color:#151515;text-decoration:underline;font-size:.875rem;border-width:2px}
+[data-state="order"] .nz{opacity:0;transform:scale(.3) rotate(40deg)}
+.md-notes{border-top:1px solid var(--line)}
+.md-notes li{padding:9px 14px;border-bottom:1px solid var(--soft);font-size:.875rem;line-height:1.35}
+.md-notes b{display:block;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:1px}
+@media (min-width:640px){.md-notes{display:grid;grid-template-columns:repeat(3,1fr)}.md-notes li{border-bottom:0;border-left:1px solid var(--soft);padding:12px 14px}.md-notes li:first-child{border-left:0}}
+.md-q{padding:12px 14px;font-weight:700;font-size:.9375rem;border-top:1px solid var(--line);transition:background-color .5s}
+[data-state="order"] .md-q{background:var(--pink);color:var(--on-pink)}
+
+/* DIVISORES: franjas que invitan a seguir bajando */
+.band{overflow:hidden;border-bottom:1px solid var(--line);background:#fff;white-space:nowrap}
+.band.pk-band{background:var(--pink);color:var(--on-pink)}
+.band .track{display:inline-flex;gap:0;padding-block:15px}
+.band span{font:800 clamp(1.1rem,2.6vw,1.6rem)/1 var(--display);letter-spacing:-.03em;padding-inline:18px}
+.band span+span::before{content:"/";margin-right:36px;opacity:.45;font-weight:400}
+.stk{position:fixed;z-index:45;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:var(--pink);color:var(--on-pink);border:1px solid var(--on-pink);border-radius:100px;padding:14px 24px;min-height:48px;font-weight:700;font-size:.9375rem;display:inline-flex;align-items:center;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .3s,background .2s,color .2s}
+.stk.show{opacity:1;pointer-events:auto;transform:none}
+.stk:hover{background:var(--fg);color:#fff}
+@media (max-width:759px){.stk{left:max(16px,env(safe-area-inset-left,0px));justify-content:center}}
+.work,.proc,.contact{background:var(--tint)}
+.work .case,.work .case .cb{background:#fff}
+.contact .out{background:#fff}
+
+/* WORK */
+.work{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.head{display:grid;gap:14px;margin-bottom:38px}
+.head h2{font:800 clamp(2.3rem,8vw,4.8rem)/.95 var(--display);letter-spacing:-.055em}
+.head p{max-width:38em;font-size:1.0625rem}
+.cases{display:grid;gap:14px}
+.case{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;transition:background .2s}
+.case:hover{background:#fff;outline:2px solid var(--fg);outline-offset:-1px}
+.cv{min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);color:#151515}
+.cv h3{font:800 clamp(2rem,6vw,2.8rem)/.95 var(--display);letter-spacing:-.05em}
+.cv .lab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cv .st{background:#151515;color:#fff;padding:3px 8px;letter-spacing:.08em}
+.cv{background:var(--tint);background-image:linear-gradient(rgba(21,21,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.05) 1px,transparent 1px);background-size:28px 28px}
+.cv.has-img{padding:0;gap:0}
+.cv .im{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;padding:18px 18px 8px}
+.case.feat .cv .im{aspect-ratio:auto;height:clamp(240px,36vw,340px)}
+.cv.has-img .lab{padding:12px 16px 0;order:-1}
+.cv.has-img h3{padding:6px 16px 16px}
+.shim{display:block;width:100%;max-height:420px;object-fit:cover;border-bottom:1px solid var(--line)}
+.cb{padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.cb>p{font-size:.9688rem}
+.did{border-top:1px solid var(--soft)}
+.did li{padding:8px 0;border-bottom:1px solid var(--soft);font-size:.9rem;color:var(--muted)}
+.res{display:grid;gap:4px}.res li{font-size:.9375rem;font-weight:700;padding:6px 0;border-bottom:1px solid var(--soft)}
+.cb .go{margin-top:auto;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+@media (min-width:700px){.cases{grid-template-columns:1fr 1fr}.case.feat{grid-column:1/-1;flex-direction:row}.case.feat .cv{flex:1;min-height:100%;border-bottom:0;border-right:1px solid var(--line)}.case.feat .cb{flex:1.1;padding:24px}}
+@media (min-width:1000px){.cases{grid-template-columns:repeat(4,1fr)}.case.feat{grid-column:1/-1}}
+
+/* SHEET (caso abierto, sin salir del sitio) */
+.sheet{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.6);display:flex;justify-content:flex-end;opacity:0;transition:opacity .2s;padding-top:env(safe-area-inset-top,0px)}
+.sheet[hidden]{display:none}
+.sheet.open{opacity:1}
+.sheet-in{width:min(860px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);border-left:1px solid var(--line);position:relative;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sx{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gutr) 12px var(--gut);background:var(--bg);border-bottom:1px solid var(--line)}
+.sx button{border:1px solid var(--line);background:none;border-radius:100px;min-height:44px;padding:0 18px;font-weight:700;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase}
+.sh{padding:34px var(--gutr) 30px var(--gut);border-bottom:1px solid var(--line)}
+.sh h2{font:800 clamp(3rem,13vw,6rem)/.9 var(--display);letter-spacing:-.06em;margin:14px 0}
+.sh p.i{font-size:1.125rem;color:var(--muted);max-width:36em}
+.meta{display:grid;border-bottom:1px solid var(--line)}
+.meta div{padding:14px var(--gutr) 14px var(--gut);border-top:1px solid var(--soft)}
+.meta small{display:block;color:var(--muted)}
+.meta b{font-size:.9688rem}
+@media (min-width:600px){.meta{grid-template-columns:repeat(3,1fr)}.meta div{border-top:0;border-left:1px solid var(--soft)}.meta div:first-child{border-left:0}}
+.sec{padding:30px var(--gutr) 30px var(--gut);border-bottom:1px solid var(--line);display:grid;gap:12px}
+.sec h3{font:800 1.5rem/1.05 var(--display);letter-spacing:-.04em}
+.sec p{color:var(--muted);max-width:46em}
+.sec ul li{padding:9px 0;border-top:1px solid var(--soft);color:var(--muted)}
+.sec.results{background:var(--pink);color:var(--on-pink)}
+.sec.results ul li{color:var(--on-pink);font-weight:700;font-size:1.0625rem;border-color:rgba(21,21,21,.3)}
+.sec dl{margin:0;display:grid;gap:0}
+.sec dt{font-weight:700;padding-top:12px;border-top:1px solid var(--soft)}
+.sec dd{margin:2px 0 12px;color:var(--muted);max-width:46em}
+.learn{background:var(--pink);color:#151515;padding:34px var(--gutr) 34px var(--gut);display:grid;gap:12px}
+.learn h3{font:800 clamp(1.5rem,5vw,2.2rem)/1.05 var(--display);letter-spacing:-.04em}
+.sfoot{padding:28px var(--gutr) 40px var(--gut);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sfoot p{flex:1 1 220px;font-weight:700}
+
+
+
+
+/* GALERÍA dentro de la hoja del caso */
+.gal{padding:30px var(--gutr) 30px var(--gut);border-bottom:1px solid var(--line);display:grid;gap:14px}
+.gal h3{font:800 1.5rem/1.05 var(--display);letter-spacing:-.04em}
+.fgrid{display:grid;gap:12px}
+@media (min-width:640px){.fgrid.c2{grid-template-columns:1fr 1fr}.fgrid.c3{grid-template-columns:repeat(3,1fr)}.fgrid.c4{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:639px){.fgrid.c4{grid-template-columns:1fr 1fr}}
+.fig{margin:0;display:flex;flex-direction:column;border:1px solid var(--soft);background:var(--tint);background-image:linear-gradient(rgba(21,21,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.05) 1px,transparent 1px);background-size:28px 28px}
+.fig .imw{flex:1;display:grid;place-items:center;padding:16px;min-height:120px}
+.fig img{display:block;width:auto;max-width:100%;height:auto;max-height:460px}
+.fgrid.sm .fig img{max-height:150px}
+.fig figcaption{padding:9px 14px;font-size:.8125rem;line-height:1.35;color:var(--muted);border-top:1px solid var(--soft);background:#fff}
+.carw{position:relative}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px;outline-offset:2px}
+.car .fig{flex:0 0 min(82%,340px);scroll-snap-align:start}
+.carb{display:flex;gap:8px}
+.carb button{border:1px solid var(--line);background:#fff;border-radius:100px;min-width:44px;min-height:44px;font-size:1.1rem}
+.carb button:hover{background:var(--fg);color:#fff}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+/* NAV extras */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--pink);transform-origin:left;transform:scaleX(0)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--pink);transition:right .3s}
+.links a:hover::after,.links a.active::after{right:0}
+
+/* MOTION: todo lo que se mueve vive acá y se apaga con prefers-reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes up{from{transform:translateY(108%)}to{transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+  .w>span{display:inline-block;animation:up .9s cubic-bezier(.2,.75,.1,1) both;animation-delay:calc(var(--i)*85ms + 120ms)}
+  .hero .sub{animation:rise .9s cubic-bezier(.2,.75,.1,1) both;animation-delay:.85s}
+  .hero .cta-row{animation:rise .9s cubic-bezier(.2,.75,.1,1) both;animation-delay:1s}
+  .ficha{animation:rise .9s cubic-bezier(.2,.75,.1,1) both;animation-delay:.45s}
+  .ficha li{animation:rise .7s cubic-bezier(.2,.75,.1,1) both;animation-delay:calc(.8s + var(--i,0)*110ms)}
+
+  /* Aparición al scroll: nunca desaparece del todo, solo se acomoda */
+  .anim .rv{opacity:.3;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.75,.1,1),transform .8s cubic-bezier(.2,.75,.1,1);transition-delay:calc(var(--d,0)*90ms)}
+  .anim .rv.on{opacity:1;transform:none}
+  .anim .meas .steps::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.6,.1,.2,1)}
+  .anim .meas .steps.on::before{transform:none}
+  .meas .steps{position:relative}
+
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .band .track{animation:marq 38s linear infinite;will-change:transform}
+  .band:hover .track{animation-play-state:paused}
+  .case .cv h3{transition:transform .35s cubic-bezier(.2,.75,.1,1)}
+  .case:hover .cv h3{transform:translateX(8px)}
+  .case .go span:last-child{transition:transform .3s}
+  .case:hover .go span:last-child{transform:translate(4px,-4px)}
+  .sheet-in{transform:translateX(48px);transition:transform .4s cubic-bezier(.2,.75,.1,1)}
+  .sheet.open .sheet-in{transform:none}
+}
+
+/* MEASUREMENT */
+.meas{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.meas .steps{margin-bottom:0}
+.mt{margin-top:48px;display:grid;gap:14px}
+@media (min-width:700px){.mt{grid-template-columns:1fr 1fr}}
+.mc{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;transition:outline-color .2s}
+.mc:hover{outline:2px solid var(--fg);outline-offset:-1px}
+.mc-v{background:var(--tint);background-image:linear-gradient(rgba(21,21,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.05) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--line);padding:18px 18px 12px;display:grid}
+.mc-v svg{width:100%;height:auto;max-height:110px;display:block}
+.mc-b{padding:18px 18px 20px;display:grid;gap:10px;align-content:start;flex:1}
+.mc-b h3{font:800 1.6rem/1 var(--display);letter-spacing:-.045em}
+.tg2{justify-self:start;border:1px solid #151515;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px}
+.mc-b .m1{font-weight:700;font-size:1.0625rem;line-height:1.35;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{border:1px solid var(--soft);border-radius:100px;padding:6px 12px;font-size:.8125rem;background:var(--tint)}
+.mc-b .lab2{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.anim .mc .draw{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1) .2s}.anim .mc.on .draw{stroke-dashoffset:0}.anim .mc .bar{transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.75,.1,1)}.anim .mc.on .bar{transform:none}.anim .mc .vb{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.75,.1,1)}.anim .mc.on .vb{transform:none}}
+.honest{margin-top:56px;display:grid;gap:16px;max-width:52em}
+.honest h3{font:800 clamp(1.8rem,5.4vw,3.2rem)/1.02 var(--display);letter-spacing:-.05em}
+.honest p{color:var(--muted);font-size:1.0625rem}
+
+/* PRESENT AND FUTURE */
+.fut{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.pf{display:grid;gap:32px;border-top:1px solid var(--line);padding-top:28px}
+.pf h3{font:800 1.5rem/1.1 var(--display);letter-spacing:-.04em;margin-bottom:12px}
+.pf li{padding:11px 0;border-top:1px solid var(--soft)}
+@media (min-width:860px){.pf{grid-template-columns:1fr 1fr;gap:64px}}
+.grow[hidden]{display:none}
+.grow{margin-top:48px;background:var(--pink);color:var(--on-pink);border:1px solid var(--line);padding:clamp(22px,4vw,36px);display:grid;gap:22px}
+.grow h3{font:800 clamp(1.8rem,5vw,2.6rem)/1 var(--display);letter-spacing:-.05em}
+.grow .for{max-width:30em}
+.grow ul li{padding:8px 0;border-bottom:1px solid rgba(21,21,21,.25)}
+.grow .btn{justify-self:start;background:#151515;color:#fff;border-color:#151515}
+.grow .btn:hover{background:#fff;color:#151515}
+@media (min-width:860px){.grow{grid-template-columns:1.1fr 1fr;align-items:start;gap:44px}.grow .col{display:grid;gap:14px}}
+
+/* SERVICES */
+.svc{padding-block:clamp(44px,7vw,84px);background:var(--pink);color:var(--on-pink);border-bottom:1px solid var(--on-pink)}
+.plans{display:grid;gap:12px}
+.plan{background:#fff;color:#151515;border:1px solid #151515;padding:22px;display:flex;flex-direction:column;gap:16px}
+
+.plan.top{outline:4px solid #151515;outline-offset:-1px}
+.plan h3{font:800 1.7rem/1 var(--display);letter-spacing:-.045em;text-transform:none}
+.plan .for{font-size:.9375rem;opacity:.75;min-height:2.9em}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price small{font-size:.8125rem;opacity:.7}
+.price b{font:800 2.6rem/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.time{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding-block:10px;border-block:1px solid currentColor;opacity:.9}
+.plan li{font-size:.9375rem;padding-block:7px;border-bottom:1px solid rgba(21,21,21,.14)}
+.plan .btn{margin-top:auto;justify-content:center;border-color:currentColor}
+.plan .btn:hover{background:#151515;color:#fff}
+.extras{margin-top:26px;font-size:.9375rem;max-width:52em}
+@media (min-width:640px){.plans{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.plans{grid-template-columns:repeat(4,1fr)}}
+
+
+/* PLANES dinámicos */
+.pv{margin:-22px -22px 0;background:var(--tint);background-image:linear-gradient(rgba(21,21,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.05) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid #151515;padding:14px 16px 8px}
+.pv svg{display:block;width:100%;height:84px;margin-top:22px}
+.plan{transition:transform .3s cubic-bezier(.2,.75,.1,1),outline-color .2s;position:relative}
+.plan:hover{transform:translateY(-6px);outline:3px solid #151515;outline-offset:-1px}
+.plan{cursor:pointer}
+.pv{position:relative}
+.tb2{position:absolute;left:12px;top:12px;background:#fff;border:1px solid #151515;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px}
+.plan .tb{height:6px;background:rgba(21,21,21,.12);position:relative;margin:-16px -22px 0}
+.plan .tb i{position:absolute;inset:0 auto 0 0;width:var(--p);background:#151515;transform-origin:left}
+.plan li.more{display:none}
+.plan.open li.more{display:list-item}
+.plan .tgl{border:0;background:none;padding:6px 0;font-weight:700;font-size:.875rem;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.plan .tgl:hover{color:#c2185b}
+@media (prefers-reduced-motion:no-preference){
+  .anim .plan .tb i{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.75,.1,1) .3s}
+  .anim .plan.on .tb i{transform:none}
+  .plan:hover .pv .hl{animation:pulse .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{to{transform:scale(1.12)}}
+  .plan.open li.more{animation:rise .4s both}
+}
+
+
+/* MAZO de métricas: cards que se deslizan */
+.mt{display:block;margin-top:44px}
+.deckw{max-width:440px;margin-inline:auto}
+.deck{position:relative;height:452px;padding-bottom:34px;outline-offset:6px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.deck .mc{position:absolute;left:0;right:0;top:0;bottom:34px;transition:transform .45s cubic-bezier(.2,.75,.1,1),opacity .3s;cursor:grab;will-change:transform}
+.deck .mc.drag{transition:none;cursor:grabbing}
+.deck .mc[data-pos="0"]{z-index:4}
+.deck .mc[data-pos="1"]{z-index:3;transform:translateY(16px) scale(.96) rotate(1.6deg)}
+.deck .mc[data-pos="2"]{z-index:2;transform:translateY(30px) scale(.92) rotate(-1.6deg)}
+.deck .mc[data-pos="3"]{z-index:1;transform:translateY(40px) scale(.88);opacity:0}
+.deck .mc[data-pos]:not([data-pos="0"]){pointer-events:none}
+.deck .mc:hover{outline:none}
+.deck .mc-v{pointer-events:none}
+.mc-b .m1{font:800 clamp(1.25rem,4.4vw,1.5rem)/1.12 var(--display);letter-spacing:-.035em}
+.deck-ctl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.deck-ctl .nb{border:1px solid var(--line);background:#fff;border-radius:100px;min-width:48px;min-height:48px;font-size:1.2rem;transition:background .2s,color .2s}
+.deck-ctl .nb:hover{background:var(--fg);color:#fff}
+.deck-ctl .cnt{font-weight:700;min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;order:3}
+.dots button{border:1px solid var(--soft);background:#fff;border-radius:100px;padding:7px 13px;font-size:.8125rem;font-weight:700;min-height:38px;transition:background .2s,color .2s,border-color .2s}
+.dots button[aria-current="true"]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.swipe-hint{text-align:center;color:var(--muted);font-size:.875rem;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes wig{0%,100%{transform:none}30%{transform:translateX(26px) rotate(3deg)}60%{transform:translateX(-14px) rotate(-2deg)}}
+  .deck .mc[data-pos="0"].hint{animation:wig 1.1s ease .3s 1}
+}
+
+.undec{margin-top:28px;border:1px solid #151515;background:#fff;color:#151515;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.undec p{font:800 clamp(1.25rem,3.6vw,1.75rem)/1.1 var(--display);letter-spacing:-.035em;flex:1 1 280px}
+/* PROCESS */
+.proc{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.steps{display:grid;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.step{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line)}
+.step .n{font:800 2.2rem/1 var(--display);letter-spacing:-.06em;color:var(--pink)}
+.step h3{font:800 1.4rem/1.1 var(--display);letter-spacing:-.035em}
+.step p{color:var(--muted);max-width:36em}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(4,1fr);border-top:0}
+  .step{border-bottom:0;border-top:1px solid var(--line);padding-right:22px}
+}
+
+/* FAQ */
+.faq{padding-block:clamp(44px,7vw,84px);border-bottom:1px solid var(--line)}
+.faq-grid{display:grid;gap:34px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:1.0625rem;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:400;font-size:1.4rem;transition:transform .2s;flex:none}
+details[open] summary b{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px;max-width:46em}
+@media (min-width:900px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
+
+/* CONTACT */
+.contact{padding-block:clamp(44px,7vw,84px)}
+.contact .head h2{font-size:clamp(2.6rem,10vw,6.5rem)}
+.contact .head p{color:var(--muted)}
+.cgrid{display:grid;gap:34px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px}
+label span{color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;padding:13px 14px;border-radius:0;font-size:1rem}
+textarea{min-height:120px;resize:vertical}
+.out{border:1px solid var(--line);background:var(--tint);padding:18px;display:grid;gap:14px;align-content:start}
+.out pre{margin:0;white-space:pre-wrap;word-break:break-word;font:400 .9375rem/1.55 var(--body);min-height:6em}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail code{font:500 1rem var(--body);user-select:all;border-bottom:1px solid var(--pink)}
+.hint{font-size:.875rem;color:var(--muted)}
+.ok{font-weight:700;font-size:.875rem;min-height:1.3em}
+@media (min-width:900px){.cgrid{grid-template-columns:1fr 1fr;gap:56px}}
+
+footer{border-top:1px solid var(--line);padding-block:20px 88px;color:var(--muted)}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <!-- FIXED HEADER -->
-  <header class="main-header">
-    <nav class="main-nav">
-      <div class="nav-home selected">
-        <img src="/imagenes/HouseLine.svg" alt="Home" class="icon-home" />
-      </div>
-      <div class="nav-tabs">
-        <a class="nav-tab" href="/shippu.html">Shippu</a>
-        <a class="nav-tab" href="/daiwa.html">Integral Center Daiwa</a>
-        <a class="nav-tab" href="/latenola.html">Web Design – Late–Nola</a>
-        <a class="nav-tab" href="/farmacity.html">Farmacity</a>
-        <a class="nav-tab" href="/bbva.html">BBVA</a>
-      </div>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="dim.ar"><img src="img/logo.svg" alt="" width="40" height="40"><small data-i="logoTag">diseño</small></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#trabajos" data-i="nWork">trabajos</a>
+      <a href="#metricas" data-i="nMet">métricas</a>
+      <a href="#proceso" data-i="nProc">proceso</a>
+      <a href="#servicios" data-i="nServ">servicios</a>
+      <a href="#faq" data-i="nFaq">preguntas</a>
     </nav>
-  </header>
-  
-  <!-- LEFT FIXED SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-identidad">
-      <span class="sidebar-logo">
-        <img src="/imagenes/logooo.svg" alt="Dim.ar Logo" />
-      </span>
-      <span class="sidebar-nombre">Agustín Di Martino</span>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <nav class="sidebar-menu">
-      <a class="sidebar-item active" href="#">
-        <span class="sidebar-icon">
-          <svg width="20" height="20" fill="none" stroke="#e66d91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="10" cy="10" r="8"/>
-            <path d="M10 6v4l2 2"/>
-          </svg>
-        </span>
-        <span>Latest projects</span>
-      </a>
-      <a class="sidebar-item" href="/aboutme.html">
-        <span class="sidebar-icon">
-          <svg width="20" height="20" fill="none" stroke="#e66d91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="10" cy="7" r="4"/>
-            <path d="M2 18c0-2.2 3.6-4 8-4s8 1.8 8 4"/>
-          </svg>
-        </span>
-        <span>About Me</span>
-      </a>
-    </nav>
+    <a class="btn dark" href="#contacto" data-i="nCta">Pedir presupuesto</a>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
 
-    <div class="sidebar-logo-big">
-      <img src="/imagenes/logogrande.svg" alt="Large Dim.ar Logo" />
+<main id="top">
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1 id="h1" data-h="h1">Diseño que trabaja para <em class="pk">tu negocio.</em></h1>
+      <div class="sub">
+        <p class="s1" data-i="hs1"></p>
+        <p data-i="hs2"></p>
+        <p data-i="hs3"></p>
+        <p class="s4" data-i="hs4"></p>
+      </div>
+      <div class="cta-row">
+        <a class="btn pink" href="#trabajos" data-i="ctaA">Ver mis casos</a>
+        <a class="btn" href="#servicios" data-i="ctaB">Planes y precios</a>
+      </div>
     </div>
-  </aside>
+    <aside class="ficha" aria-labelledby="fichaT">
+      <div class="ficha-head"><span class="lab" id="fichaT" data-i="fichaT">Quién diseña tu proyecto</span><b>Agustín Di Martino</b><span data-i="fichaRole">Product Designer · Buenos Aires</span></div>
+      <ul id="ficha"></ul>
+    </aside>
+  </div>
+</section>
 
-  <!-- FORM OVERLAY -->
-  <div id="formContacto" class="form-overlay">
-    <div class="form-container">
-      <button class="form-close" onclick="cerrarFormulario()">×</button>
-      <form id="formularioContacto" class="form-content">
-        <div class="form-left">
-          <h2>Contact me</h2>
-          <p>If you want to work with me, fill out this form!</p>
-          <img src="/imagenes/logogrande.svg" alt="Logo dim•ar" />
+<div class="band pk-band" id="band1" aria-hidden="true"></div>
+
+<section class="arg" id="por-que">
+  <div class="in">
+    <h2 data-h="argT"></h2>
+    <div class="stmt">
+      <p class="stl" data-i="stmtL"></p>
+      <p data-i="stmtP0"></p>
+      <div class="st2"><p data-i="stmtP1"></p><p data-i="stmtP2"></p></div>
+      <p class="stq" data-i="stmtQ"></p>
+      <p class="tiph" data-i="stmtH"></p>
+      <ul class="chips" id="stmtC"></ul>
+      <div class="tip" id="stmtTip" hidden><div class="tip-v" id="tipV"></div><div class="tip-b"><h4 id="tipT"></h4><p id="tipP"></p></div></div>
+    </div>
+    <div class="dh"><h3 data-i="demoT"></h3><p data-i="demoP"></p></div>
+    <div class="mdemo" id="mdemo" data-state="chaos" data-ex="shop">
+      <div class="md-top">
+        <div class="seg" role="group" aria-label="Ejemplo">
+          <button type="button" data-ex="shop" data-i="exA" aria-pressed="true">Tienda online</button>
+          <button type="button" data-ex="plan" data-i="exB" aria-pressed="false">Servicio</button>
         </div>
-
-        <div class="form-right">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="nombre">First Name*</label>
-              <input type="text" name="nombre" id="nombre" placeholder="Enter your first name" required />
-            </div>
-            <div class="form-group">
-              <label for="apellido">Last Name*</label>
-              <input type="text" name="apellido" id="apellido" placeholder="Enter your last name" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email*</label>
-              <input type="email" name="email" id="email" placeholder="mail@example.com" required />
-            </div>
-            <div class="form-group">
-              <label for="telefono">Phone</label>
-              <input type="text" name="telefono" id="telefono" placeholder="+54 911 8922 9021" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Reason for contacting me:</label>
-            <div class="form-radio">
-              <label><input type="radio" name="razon" value="Work with me" checked /> Work with me</label>
-              <label><input type="radio" name="razon" value="More information about my work" /> More information about my work</label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="mensaje">Message</label>
-            <textarea name="mensaje" id="mensaje" rows="3" placeholder="Leave your message!"></textarea>
-          </div>
-
-          <button class="form-submit" type="submit">Let's work together</button>
-          <div class="form-note">Your message will be answered ASAP*</div>
+        <div class="seg" role="group" aria-label="Estado">
+          <button type="button" data-st="chaos" data-i="demoA" aria-pressed="true">Sin orden</button>
+          <button type="button" data-st="order" data-i="demoB" aria-pressed="false">Con orden</button>
         </div>
-      </form>
+      </div>
+      <div class="md-stage st-shop" aria-hidden="true">
+        <div class="md-img"><span class="nz nz1">-50%</span><span class="nz nz2" data-i="nz2">¡NUEVO!</span></div>
+        <div class="md-info">
+          <span class="tg" data-i="s_tg">Envío gratis</span>
+          <h3 class="t" data-i="s_t">Zapatillas Runner</h3>
+          <b class="pr" data-i="s_pr">$ 89.900</b>
+          <p class="ds" data-i="s_ds">Livianas, con amortiguación y suela antideslizante. Talles 35 al 46.</p>
+          <div class="md-btns"><span class="mb b1" data-i="s_b1">Comprar ahora</span><span class="mb b2" data-i="s_b2">Agregar al carrito</span><span class="mb b3" data-i="s_b3">Guardar para después</span><span class="mb b4" data-i="s_b4">Consultar</span></div>
+        </div>
+      </div>
+      <div class="md-stage st-plan" aria-hidden="true">
+        <div class="md-info">
+          <span class="nz nz1">-30%</span><span class="nz nz2" data-i="nz2">¡NUEVO!</span>
+          <span class="tg" data-i="p_tg">Más elegido</span>
+          <h3 class="t" data-i="p_t">Plan Pro</h3>
+          <b class="pr" data-i="p_pr">$ 19.900 / mes</b>
+          <ul class="ds"><li data-i="p_f1">Hasta 5 usuarios</li><li data-i="p_f2">Reportes mensuales</li><li data-i="p_f3">Soporte por mail</li><li class="ex" data-i="p_f4">Integraciones con otras apps</li><li class="ex" data-i="p_f5">Exportar a PDF y Excel</li></ul>
+          <div class="md-btns"><span class="mb b1" data-i="p_b1">Empezar ahora</span><span class="mb b2" data-i="p_b2">Ver todos los planes</span><span class="mb b3" data-i="p_b3">Hablar con ventas</span><span class="mb b4" data-i="p_b4">Descargar PDF</span></div>
+        </div>
+      </div>
+      <ul class="md-notes" id="mdNotes"></ul>
+      <div class="md-q" id="mdQ"></div>
     </div>
   </div>
+</section>
 
- <div id="popupExito" class="popup-exito">
-  <div class="popup-contenido">
-    <button class="popup-cerrar" onclick="cerrarPopupExito()">×</button>
-    <img src="/imagenes/logogrande.svg" alt="Logo dim•ar" class="popup-logo" />
-    <h2>Thank you for contacting me!</h2>
-    <p>I sent you a confirmation email and will reply shortly.</p>
-    <button class="popup-boton" onclick="cerrarPopupExito()">Understood</button>
+<section class="work" id="trabajos">
+  <div class="in">
+    <div class="head">
+      <h2 data-i="workT">Lo que ya construí.</h2>
+      <p data-i="workP" style="color:var(--muted)"></p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<div class="band" id="band2" aria-hidden="true"></div>
+
+<section class="meas" id="metricas">
+  <div class="in">
+    <div class="head">
+      <h2 data-h="mT"></h2>
+      <p data-i="mP"></p>
+    </div>
+    <ol class="steps" id="mSteps"></ol>
+    <div class="mt" id="mTable"></div>
+    <div class="honest">
+      <h3 data-h="hT"></h3>
+      <p data-i="hP"></p>
+      <p data-i="evP"></p>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="proceso">
+  <div class="in">
+    <div class="head">
+      <h2 data-h="procT"></h2>
+      <p data-i="procP"></p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="svc" id="servicios">
+  <div class="in">
+    <div class="head">
+      <h2 data-i="svcT">Elegí cuánto necesitás.</h2>
+      <p data-i="svcP"></p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="extras" id="extras"></p>
+    <div class="undec"><p data-i="undecT"></p><a class="btn dark" href="#contacto" data-i="undecBtn">Contame tu caso</a></div>
+  </div>
+</section>
+
+
+<section class="fut" id="futuro">
+  <div class="in">
+    <div class="head">
+      <h2 data-h="fT"></h2>
+      <p data-i="fP"></p>
+    </div>
+    <div class="pf">
+      <div><h3 data-i="nowT"></h3><ul id="nowList"></ul></div>
+      <div><h3 data-i="nextT"></h3><ul id="nextList"></ul></div>
+    </div>
+    <article class="grow" id="grow"></article>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="in faq-grid">
+    <div class="head" style="margin:0">
+      <h2 data-i="faqT">Antes de escribirme.</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="in">
+    <div class="head">
+      <h2 data-h="cT">Hablemos de tu <em class="pk">proyecto.</em></h2>
+      <p data-i="cP"></p>
+    </div>
+    <div class="cgrid">
+      <form id="form" novalidate>
+        <label><span class="lab" data-i="fName">Nombre</span><input id="fName" autocomplete="name"></label>
+        <label><span class="lab" data-i="fSvc">Qué necesitás</span><select id="fSvc"></select></label>
+        <label><span class="lab" data-i="fMsg">Contame del proyecto</span><textarea id="fMsg"></textarea></label>
+        <button class="btn pink" type="submit" data-i="fBtn">Armar mensaje</button>
+      </form>
+      <div class="out" aria-live="polite">
+        <span class="lab" data-i="oLab">Tu mensaje</span>
+        <pre id="brief"></pre>
+        <div class="mail"><button class="btn" id="copyBrief" type="button" data-i="copyB">Copiar mensaje</button><span class="ok" id="ok1"></span></div>
+        <p class="hint" data-i="oHint"></p>
+        <div class="mail"><code id="mailTxt"></code><button class="btn" id="copyMail" type="button" data-i="copyM">Copiar mail</button><a class="btn" id="mailLink" href="#" data-i="mailGo">Abrir mail</a><span class="ok" id="ok2"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<a class="stk" id="stk" href="#contacto" data-i="nCta">Pedir presupuesto</a>
+<footer><div class="in"><span>dim•ar © <span id="yr">2026</span></span><span>Agustín Di Martino</span><span data-i="where">Buenos Aires, Argentina</span></div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" hidden>
+  <div class="sheet-in" id="sheetIn">
+    <div class="sx"><span class="lab" id="sCrumb"></span><button type="button" id="sClose" data-i="closeL">Cerrar</button></div>
+    <div id="sBody"></div>
   </div>
 </div>
 
+<script>
+/* ===== EDITÁ ACÁ: contacto, precios y textos ===== */
+const EMAIL = "dimartinoagustin@gmail.com"; // mail donde llegan las consultas
+const CUR = "USD";
+const GROW_PRICE = 300;                 // acompañamiento mensual, por mes
+const SHOW_PRICES = false;              // poné true para mostrar los precios en las cards de servicios
+const SHOW_GROW = false;                // poné true para volver a mostrar el acompañamiento mensual
+const SERVICES = [
+  { id:"landing", price:450,  top:false },
+  { id:"web",     price:1200, top:true  },
+  { id:"brand",   price:700,  top:false },
+  { id:"pack",    price:1700, top:false }
+];
+/* Casos: texto tomado de tu portfolio. Para sumar capturas reales, agregá img:"data:..." o una URL permitida. */
+const CASES = [{"id": "Ecommerce", "es": {"type": "PRODUCT · UX/UI · DESIGN SYSTEM", "focus": "UX/UI + Systems", "role": "Lead UX/UI Designer", "status": "Professional project", "intro": "Rediseño del programa de beneficios de un e-commerce líder de Argentina, para que sea más claro y más útil para millones de personas.", "thinking": "El punto de partida no era una pantalla: era un ecosistema fragmentado. El programa tenía promociones, beneficios y experiencias repartidas entre distintos puntos de contacto. El desafío fue entender cómo convertir todo eso en una experiencia coherente y fácil de recorrer.", "chain": ["Entender cómo se descubrían los beneficios", "Ordenar la información según tareas reales", "Diseñar un sistema que pudiera crecer"], "analysis": "La investigación y el trabajo con producto permitieron ordenar el problema alrededor de descubrimiento, comprensión y acción. En lugar de sumar capas, la estrategia fue reducir fricción y construir una arquitectura que pudiera crecer.", "list": [["Experiencia fragmentada", "Múltiples promociones y beneficios convivían en recorridos desconectados. El trabajo fue encontrar una estructura común para que el usuario no tuviera que entender la organización interna del negocio."], ["Valor difícil de comunicar", "El programa tenía mucho valor, pero no siempre era evidente. La jerarquía se replanteó para mostrar primero lo que una persona podía hacer y obtener."], ["Personalización", "Se incorporaron nuevas posibilidades como Affinity Groups para extender el producto más allá del descuento aislado."], ["Escalabilidad visual", "El Design System pasó a ser parte de la solución: componentes y tokens permitieron sostener web y mobile con mayor consistencia."]], "testing": "El proceso combinó research, prototipado y testing con usuarios. Las decisiones se iteraron junto a Product, Development y Marketing para validar tanto la experiencia como la escalabilidad del sistema.", "notes": ["Research → detectar fricciones y expectativas", "Wireframes → probar arquitectura antes de pulir UI", "Prototipos → validar flujos y jerarquía", "Design System → comprobar consistencia a escala"], "final": "La solución llevó el producto hacia un lenguaje unificado, mobile-first y basado en componentes reutilizables. El Design System permitió sostener nuevas funcionalidades sin perder consistencia.", "learning": "En productos grandes, diseñar no es resolver una pantalla: es crear un sistema que pueda seguir resolviendo problemas después de que vos te vayas."}, "en": {"type": "PRODUCT · UX/UI · DESIGN SYSTEM", "focus": "UX/UI + Systems", "role": "Lead UX/UI Designer", "status": "Professional project", "intro": "Redesign of the benefits program of a leading Argentine e-commerce company, to make it clearer and more useful for millions of people.", "thinking": "The starting point was not a screen: it was a fragmented ecosystem. Promotions, benefits and experiences lived across different touchpoints. The challenge was to understand how to turn all of that into one coherent experience that was easy to navigate.", "chain": ["Understand how people discovered benefits", "Organize information around real tasks", "Design a system that could scale"], "analysis": "Research and product work helped frame the problem around discovery, understanding and action. Instead of adding more layers, the strategy was to reduce friction and build an architecture that could grow.", "list": [["Fragmented experience", "Multiple promotions and benefits lived in disconnected journeys. The goal was to create a common structure without forcing people to understand the business organization."], ["Value was hard to communicate", "The program offered a lot of value, but it was not always obvious. Hierarchy was redesigned to show what people could do and get first."], ["Personalization", "New possibilities such as Affinity Groups extended the product beyond a single discount-driven experience."], ["Visual scalability", "The Design System became part of the solution: components and tokens helped keep web and mobile consistent as the product evolved."]], "testing": "The process combined research, prototyping and user testing. Decisions were iterated with Product, Development and Marketing to validate both the experience and the scalability of the system.", "notes": ["Research → uncover friction and expectations", "Wireframes → test architecture before polishing UI", "Prototypes → validate flows and hierarchy", "Design System → check consistency at scale"], "final": "The solution moved the product toward a unified, mobile-first language built on reusable components. The Design System made it possible to keep adding functionality without losing consistency.", "learning": "In large products, design is not about solving one screen: it is about creating a system that can keep solving problems after you leave."}, "name": {"es": "E‑commerce líder", "en": "Leading e‑commerce"}}, {"id": "Shippu", "es": {"type": "BRANDING · WEB", "focus": "Brand + digital", "role": "Brand Designer · UX/UI · Developer", "status": "Client / personal venture", "intro": "Construir una marca y un sitio desde cero sin caer en la estética corporativa típica de una agencia creativa.", "thinking": "Shippu necesitaba explicar rápido qué hacía, transmitir profesionalismo y, al mismo tiempo, sentirse humana y creativa. La idea fue encontrar una identidad que tuviera energía sin sacrificar claridad.", "chain": ["Definir personalidad y posicionamiento", "Traducirlo a un sistema visual", "Llevar la identidad a una experiencia web real"], "analysis": "El análisis de mercado y las conversaciones con potenciales clientes mostraron una oportunidad: muchas agencias se sentían rígidas. El concepto se apoyó en movimiento, referencias japonesas y una personalidad más cercana.", "list": [["Sin identidad previa", "Había que construir naming, logo y lenguaje visual desde cero."], ["Explicar servicios rápido", "La arquitectura del sitio debía responder qué hacen, para quién y cómo contactarlos sin vueltas."], ["Profesional + humano", "El tono debía escapar de la estética corporativa sin perder credibilidad."], ["Movimiento con propósito", "Animaciones y microinteracciones se usaron para reforzar personalidad, no como decoración aislada."]], "testing": "La identidad se exploró con referencias visuales, naming, sistema gráfico y prototipos del sitio. El desarrollo en HTML, CSS y JavaScript permitió ajustar el comportamiento directamente sobre la experiencia real.", "notes": ["Benchmark de agencias", "Exploración de naming", "Prototipos de identidad", "Iteración sobre código real"], "final": "El sistema final combinó un logo dinámico, tipografía redondeada, recursos de movimiento y un sitio diseñado y programado desde cero.", "learning": "Cuando la personalidad de una marca está clara, UX y branding dejan de competir: pueden empujar en la misma dirección.", "results": ["Más de 1.260 solicitudes al sitio desde 5 países (EE.UU., Argentina, México, China y Panamá)", "567 usuarios únicos en los primeros 90 días", "Tráfico repartido entre campañas cruzadas (250+ visitas), redes orgánicas (200+) y directo (140)"]}, "en": {"type": "BRANDING · WEB", "focus": "Brand + digital", "role": "Brand Designer · UX/UI · Developer", "status": "Client / personal venture", "intro": "Building a brand and website from scratch without falling into the usual corporate-agency aesthetic.", "thinking": "Shippu needed to explain what it did quickly, feel professional and still feel human and creative. The goal was to find an identity with energy without sacrificing clarity.", "chain": ["Define personality and positioning", "Translate it into a visual system", "Bring the identity into a real web experience"], "analysis": "Market analysis and conversations with potential clients revealed an opportunity: many agencies felt rigid. The concept leaned into movement, Japanese references and a more approachable personality.", "list": [["No previous identity", "Naming, logo and visual language had to be built from scratch."], ["Explain services quickly", "The site architecture needed to answer what they do, who it is for and how to get in touch without friction."], ["Professional + human", "The tone needed to escape corporate aesthetics without losing credibility."], ["Movement with purpose", "Animations and microinteractions were used to reinforce personality, not as isolated decoration."]], "testing": "The identity was explored through visual references, naming, a graphic system and site prototypes. Building in HTML, CSS and JavaScript made it possible to refine behavior directly in the real experience.", "notes": ["Agency benchmark", "Naming exploration", "Identity prototypes", "Iteration on real code"], "final": "The final system combined a dynamic logo, rounded typography, motion assets and a website designed and coded from scratch.", "learning": "When a brand's personality is clear, UX and branding stop competing: they can push in the same direction.", "results": ["1,260+ requests to the site from 5 countries (US, Argentina, Mexico, China and Panama)", "567 unique users in the first 90 days", "Traffic split across cross-network campaigns (250+ visits), organic social (200+) and direct (140)"]}}, {"id": "Daiwa", "es": {"type": "BRANDING · DIGITAL", "focus": "Digital experience", "role": "Brand Designer · UX/UI · Developer", "status": "Client project", "intro": "Un ecosistema digital para un centro cultural y educativo, con sitio institucional y aula virtual.", "thinking": "Daiwa tenía que modernizar su presencia digital sin perder su identidad cultural. El problema era tanto de comunicación como de estructura: había que hacer fácil encontrar cursos, información y recursos.", "chain": ["Separar necesidades institucionales y educativas", "Ordenar contenidos y recorridos", "Diseñar una experiencia que pudiera enseñar"], "analysis": "El trabajo comenzó con arquitectura de contenidos y wireframes. Se separaron las necesidades institucionales de las necesidades de aprendizaje para que cada recorrido tuviera una lógica clara.", "list": [["Información dispersa", "Institución, cursos y recursos necesitaban una arquitectura común."], ["Cursos fáciles de comparar", "La información debía ayudar a entender rápidamente qué se ofrece y para quién."], ["Aprendizaje digital", "El aula virtual necesitaba una lógica distinta al sitio institucional."], ["Desktop-first con responsive", "La cursada priorizó desktop, pero el sistema debía funcionar en distintos dispositivos."]], "testing": "Se trabajó de wireframes a high-fidelity en Figma antes de pasar al desarrollo. El enfoque desktop-first priorizó la experiencia de cursada, mientras que el sistema se preparó para distintos dispositivos.", "notes": ["Arquitectura → wireframes", "Wireframes → high fidelity", "Cursos → learning flow", "Figma → desarrollo custom"], "final": "El resultado integró identidad, sitio responsive y aula virtual en una experiencia coherente, con una estética que mezcla modernidad y referencias japonesas.", "learning": "La arquitectura puede ser invisible, pero cuando está bien hecha se siente: la persona encuentra lo que busca sin tener que pensar en cómo está organizado.", "results": ["70% de los usuarios exploró varias páginas de cursos, con baja tasa de abandono", "40% más de visitas en los primeros 90 días, desde búsqueda orgánica y redes", "Más consultas desde Argentina y países vecinos"]}, "en": {"type": "BRANDING · DIGITAL", "focus": "Digital experience", "role": "Brand Designer · UX/UI · Developer", "status": "Client project", "intro": "A digital ecosystem for a cultural and educational center, combining an institutional website and a virtual classroom.", "thinking": "Daiwa needed to modernize its digital presence without losing its cultural identity. The challenge was both communication and structure: courses, information and resources had to become easier to find.", "chain": ["Separate institutional and learning needs", "Organize content and journeys", "Design an experience that can teach"], "analysis": "The work started with content architecture and wireframes. Institutional needs were separated from learning needs so each journey could have a clear logic.", "list": [["Scattered information", "Institutional content, courses and resources needed a shared architecture."], ["Courses were hard to compare", "Information needed to make it easy to understand what was offered and for whom."], ["Digital learning", "The virtual classroom needed a different logic from the institutional site."], ["Desktop-first with responsive behavior", "The learning experience prioritized desktop, while the system still had to work across devices."]], "testing": "The project moved from wireframes to high-fidelity in Figma before development. The desktop-first approach prioritized the learning experience, while the system was prepared for different devices.", "notes": ["Architecture → wireframes", "Wireframes → high fidelity", "Courses → learning flow", "Figma → custom development"], "final": "The result integrated identity, a responsive website and a virtual classroom into one coherent experience, mixing modern design with Japanese references.", "learning": "Architecture can be invisible, but when it is well designed you feel it: people find what they need without thinking about how it is organized.", "results": ["70% of users explored several course pages, with low drop-off", "40% more visits in the first 90 days, from organic search and social", "More inquiries from Argentina and neighboring countries"]}}, {"id": "Late-Nola", "es": {"type": "BRANDING · WEB", "focus": "Brand experience", "role": "Brand Designer · UX/UI · Developer", "status": "Client project", "intro": "Una identidad y un sitio que convierten el scroll en parte de la experiencia de marca.", "thinking": "Late-Nola necesitaba una personalidad fuerte y reconocible. La idea no era construir un sitio neutro, sino una experiencia capaz de comunicar cultura pop, nostalgia y energía desde el primer scroll.", "chain": ["Encontrar un concepto reconocible", "Convertir referencias físicas en lenguaje digital", "Hacer del scroll parte de la narrativa"], "analysis": "La dirección visual mezcló fanzine, comic, posters y recursos punk. El análisis se trasladó al lenguaje web: jerarquías claras, módulos, narrativa y una paleta que pudiera sostener la intensidad sin perder legibilidad.", "list": [["Identidad desde cero", "Naming, tono y sistema visual necesitaban sentirse propios desde el primer contacto."], ["Hook inmediato", "La primera pantalla debía explicar que esto no era otra web corporativa."], ["Estética física → digital", "Stickers, posters, photocopies y recursos editoriales se transformaron en componentes web."], ["Narrativa de scroll", "La navegación se pensó como una secuencia, no como un conjunto de páginas aisladas."]], "testing": "El sistema se llevó de Figma a código con HTML, CSS y JavaScript. La interacción y el ritmo del scroll se ajustaron como parte del diseño, no como una capa posterior.", "notes": ["Figma → prototipo", "Scroll → ritmo", "HTML/CSS/JS → comportamiento real", "Mobile → ajuste final"], "final": "El resultado fue una web narrativa, colorida y modular donde identidad, contenido y movimiento funcionan como una sola experiencia.", "learning": "A veces el mejor UX no es hacer que todo parezca simple: es darle a la persona una razón para seguir explorando.", "results": ["Un sitio que funcionó como imán: la gente lo visitó, lo exploró y lo compartió", "“No sé qué es esto, pero me encanta”", "“Parece una campaña real, ¿cuándo es el evento?”"]}, "en": {"type": "BRANDING · WEB", "focus": "Brand experience", "role": "Brand Designer · UX/UI · Developer", "status": "Client project", "intro": "An identity and website that turn scrolling into part of the brand experience.", "thinking": "Late-Nola needed a strong, recognizable personality. The goal was not to build a neutral website, but an experience able to communicate pop culture, nostalgia and energy from the first scroll.", "chain": ["Find a recognizable concept", "Turn physical references into a digital language", "Make scrolling part of the narrative"], "analysis": "The visual direction mixed fanzine, comic, posters and punk references. The analysis moved into the web language through clear hierarchies, modules, narrative and a palette that could sustain intensity without losing readability.", "list": [["Identity from scratch", "Naming, tone and visual system needed to feel distinctive from the first contact."], ["Immediate hook", "The first screen had to make clear that this was not another corporate website."], ["Physical aesthetic → digital", "Stickers, posters, photocopies and editorial references became web components."], ["Scroll narrative", "Navigation was designed as a sequence rather than a set of isolated pages."]], "testing": "The system moved from Figma to code with HTML, CSS and JavaScript. Interaction and scroll rhythm were tuned as part of the design, not as a layer added later.", "notes": ["Figma → prototype", "Scroll → rhythm", "HTML/CSS/JS → real behavior", "Mobile → final refinement"], "final": "The result was a narrative, colorful and modular website where identity, content and motion work as one experience.", "learning": "Sometimes the best UX is not making everything look simple: it is giving people a reason to keep exploring.", "results": ["A site that worked as a magnet: people visited, explored and shared it", "“I'm not sure what this is, but I love it!”", "“This looks like a real campaign, when is the event?”"]}}, {"id": "BBVA", "es": {"type": "APP · UX/UI", "focus": "Mobile product", "role": "UX/UI Designer", "status": "Personal case study", "intro": "Una exploración de cómo simplificar una experiencia bancaria mobile a partir de investigación, arquitectura y pruebas de usabilidad.", "thinking": "La pregunta fue simple: ¿cómo hacemos que las tareas bancarias importantes requieran menos esfuerzo mental? El proyecto partió de problemas de navegación y percepción de complejidad reportados por usuarios.", "chain": ["Detectar dónde se perdía la claridad", "Mapear las tareas bancarias críticas", "Probar si una nueva estructura reducía fricción"], "analysis": "Se hizo un UX audit, entrevistas y benchmarking para detectar dónde se perdía la claridad. Después se reorganizó la arquitectura alrededor de las tareas que las personas necesitan resolver con mayor frecuencia.", "list": [["Navegación difícil de interpretar", "El menú y los accesos competían con demasiadas opciones. La arquitectura se replanteó alrededor de acciones frecuentes."], ["Jerarquía mejorable", "Se priorizó qué información debía verse primero para reducir carga cognitiva en pantallas financieras."], ["Flujos críticos", "Transferencias, pagos y consulta de saldos fueron tratados como recorridos prioritarios para evaluar la nueva estructura."], ["Confianza y accesibilidad", "Tipografía, contraste, consistencia y feedback pasaron a ser parte de la experiencia, no solo decisiones visuales."]], "testing": "Se creó un prototipo de alta fidelidad en Figma y se realizaron pruebas de usabilidad con 5 participantes. Los tests sirvieron para detectar oportunidades en navegación, visibilidad de tareas y futuras iteraciones.", "notes": ["5 participantes", "Transferencias + consulta de saldos", "Comparación de recorridos", "Iteraciones posteriores al test"], "final": "El resultado fue una propuesta de interfaz con navegación simplificada, accesos rápidos, jerarquía renovada y un sistema visual más consistente. Es un case study personal, no un lanzamiento oficial de BBVA.", "learning": "Un buen redesign no empieza por cambiar colores. Empieza por descubrir qué hace difícil una tarea y probar si una nueva estructura realmente la hace más fácil.", "results": ["Los 5 participantes completaron transferencias y consulta de saldo más rápido que en la app actual", "Jerarquía de información más clara y menos carga cognitiva", "La renovación visual se percibió más confiable"]}, "en": {"type": "APP · UX/UI", "focus": "Mobile product", "role": "UX/UI Designer", "status": "Personal case study", "intro": "An exploration of how to simplify a mobile banking experience through research, information architecture and usability testing.", "thinking": "The question was simple: how can important banking tasks require less mental effort? The project started from navigation and complexity issues reported by users.", "chain": ["Find where clarity was being lost", "Map the critical banking tasks", "Test whether a new structure reduced friction"], "analysis": "A UX audit, interviews and benchmarking helped identify where clarity was being lost. The architecture was then reorganized around the tasks people need to complete most often.", "list": [["Difficult navigation", "The menu and entry points competed with too many options. The architecture was reframed around frequent actions."], ["Weak hierarchy", "The information order was redesigned to reduce cognitive load on financial screens."], ["Critical flows", "Transfers, payments and balance checks became priority journeys for evaluating the new structure."], ["Trust and accessibility", "Typography, contrast, consistency and feedback became part of the experience—not just visual decisions."]], "testing": "A high-fidelity Figma prototype was created and usability tests were run with 5 participants. The tests revealed opportunities around navigation, task visibility and future iterations.", "notes": ["5 participants", "Transfers + balance checks", "Journey comparison", "Iterations after testing"], "final": "The result was an interface proposal with simplified navigation, quick access, renewed hierarchy and a more consistent visual system. This is a personal case study, not an official BBVA launch.", "learning": "A good redesign does not start by changing colors. It starts by discovering what makes a task difficult and testing whether a new structure actually makes it easier.", "results": ["All 5 participants completed transfers and balance checks faster than in the current app", "Clearer information hierarchy and less cognitive load", "The visual refresh felt more trustworthy"]}}];
+/* Imágenes de cada caso (carpeta img/). Un caso sin imagen muestra el recuadro neutro. */
+const IMG = {Shippu:"img/shippu.webp",Daiwa:"img/daiwa.webp","Late-Nola":"img/late-nola.webp",BBVA:"img/bbva.webp"};
+CASES.forEach(c=>{if(IMG[c.id])c.img=IMG[c.id];});
 
-  <!-- MAIN CONTENT -->
-  <main class="main-area">
-    <div class="top-pills">
-      <button class="pill-nuevo" onclick="abrirFormulario()" type="button">
-        <span class="pill-icon">
-          <img src="/imagenes/PenNib.svg" alt="Pen icon" width="26" height="26" style="width: 26px; height: 26px;" />
-        </span>
-        <div class="pill-textos">
-          <div class="pill-titulo">New Project</div>
-          <div class="pill-sub">Let's chat and work together</div>
-        </div>
-      </button>
-      <div class="pill-ultimos">Latest projects</div>
-    </div>
+/* Galerías de cada caso: se muestran en la hoja del caso. cols = columnas en desktop; car = carrusel. */
+const GAL = {
+ "Late-Nola":[
+  {t:{es:"Identidad",en:"Identity"},cols:3,items:[
+   ["img/ln-toasty.webp","Fotografía en halftone con verde ácido: el lenguaje visual de la marca.","Halftone photography with acid green: the brand's visual language."],
+   ["img/ln-gandalf.webp","Un personaje que abre el sitio y lo hace memorable.","A character that opens the site and makes it memorable."],
+   ["img/ln-formas.webp","Formas angulares y distorsionadas que rompen la monotonía.","Angular, distorted shapes that break the monotony."]]},
+  {t:{es:"El sitio",en:"The website"},cols:1,items:[["img/late-nola.webp","Versión desktop del sitio.","Desktop version of the site."]]},
+  {t:{es:"Recorrido de la página",en:"Page walkthrough"},car:true,items:[
+   ["img/ln-1.webp","Portada: «Vení, que te cuento una historia».","Cover: “Come on, let me tell you a story.”"],
+   ["img/ln-2.webp","El barrio y su historia.","The neighborhood and its history."],
+   ["img/ln-3.webp","El recorrido, dibujado en un mapa.","The route, drawn on a map."],
+   ["img/ln-4.webp","Quiénes están detrás y contacto.","Who is behind it, and contact."]]}
+ ],
+ "Shippu":[
+  {t:{es:"Identidad",en:"Identity"},cols:2,items:[
+   ["img/sh-logo.webp","El logotipo.","The logotype."],
+   ["img/sh-colores.svg","Paleta de colores del sistema.","The system's color palette."]]},
+  {t:{es:"Elementos gráficos",en:"Graphic elements"},cols:4,small:true,items:[
+   ["img/sh-1.svg","Viento","Wind"],["img/sh-2.svg","Viento, variante grande","Wind, large variant"],["img/sh-3.svg","Viento, variante corta","Wind, short variant"],["img/sh-4.svg","Estrella","Star"]]},
+  {t:{es:"El sitio en celular",en:"The site on mobile"},cols:1,items:[["img/shippu.webp","Versión mobile del sitio.","Mobile version of the site."]]}
+ ],
+ "Daiwa":[
+  {t:{es:"Identidad",en:"Identity"},cols:1,items:[["img/da-final.webp","La mancha de tinta: el recurso central de la marca.","The ink stain: the brand's central device."]]},
+  {t:{es:"Ilustración",en:"Illustration"},cols:1,small:true,items:[["img/da-ilus.webp","La ilustración que da el tono cultural del centro.","The illustration that sets the center's cultural tone."]]},
+  {t:{es:"Del wireframe al sitio",en:"From wireframe to site"},cols:2,items:[
+   ["img/da-wire.webp","Wireframe: primero estructura y recorrido.","Wireframe: structure and flow first."],
+   ["img/daiwa.webp","Resultado: sitio institucional y aula virtual.","Result: institutional site and virtual classroom."]]}
+ ],
+ "BBVA":[
+  {t:{es:"El rediseño",en:"The redesign"},cols:2,items:[
+   ["img/bbva.webp","Inicio y cuentas rediseñados.","Redesigned home and accounts."],
+   ["img/bb-2.webp","Otra vista del prototipo.","Another view of the prototype."]]}
+ ]
+};
+const PV={
+ landing:`<svg viewBox="0 0 240 84" aria-hidden="true"><rect x="70" y="6" width="100" height="72" fill="#fff" stroke="#151515" stroke-width="2"/><rect x="78" y="14" width="84" height="6" fill="#151515"/><rect x="78" y="26" width="60" height="16" fill="#151515"/><rect class="hl" x="78" y="48" width="36" height="12" rx="6" fill="#f76693" stroke="#151515" stroke-width="2"/><rect x="78" y="66" width="84" height="4" fill="#bbb"/></svg>`,
+ web:`<svg viewBox="0 0 240 84" aria-hidden="true"><g fill="#fff" stroke="#151515" stroke-width="2"><rect x="14" y="14" width="64" height="56"/><rect x="88" y="8" width="64" height="62"/><rect x="162" y="14" width="64" height="56"/></g><rect x="20" y="20" width="52" height="6" fill="#151515"/><rect x="94" y="14" width="52" height="6" fill="#151515"/><rect x="168" y="20" width="52" height="6" fill="#151515"/><rect class="hl" x="94" y="28" width="52" height="22" fill="#f76693" stroke="#151515" stroke-width="2"/><rect x="20" y="32" width="30" height="20" fill="#bbb"/><rect x="168" y="32" width="30" height="20" fill="#bbb"/></svg>`,
+ brand:`<svg viewBox="0 0 240 84" aria-hidden="true"><circle class="hl" cx="60" cy="42" r="28" fill="#f76693" stroke="#151515" stroke-width="2"/><rect x="104" y="22" width="48" height="40" fill="#151515"/><g stroke="#151515" stroke-width="2"><rect x="164" y="14" width="18" height="18" fill="#f65c00"/><rect x="188" y="14" width="18" height="18" fill="#fff"/><rect x="164" y="38" width="18" height="18" fill="#bbb"/><rect x="188" y="38" width="18" height="18" fill="#151515"/></g></svg>`,
+ pack:`<svg viewBox="0 0 240 84" aria-hidden="true"><circle class="hl" cx="40" cy="42" r="22" fill="#f76693" stroke="#151515" stroke-width="2"/><rect x="82" y="10" width="140" height="64" fill="#fff" stroke="#151515" stroke-width="2"/><rect x="90" y="18" width="124" height="6" fill="#151515"/><rect x="90" y="32" width="70" height="20" fill="#151515"/><rect x="90" y="58" width="40" height="10" rx="5" fill="#f76693" stroke="#151515" stroke-width="2"/></svg>`
+};
+const PROG={landing:22,web:60,brand:32,pack:85};
+const TV=[
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect x="10" y="10" width="130" height="80" fill="#f76693" stroke="#151515" stroke-width="2"/><rect x="152" y="10" width="78" height="36" fill="#fff" stroke="#151515" stroke-width="2"/><rect x="152" y="54" width="78" height="36" fill="#fff" stroke="#151515" stroke-width="2"/><rect x="24" y="24" width="70" height="8" fill="#151515"/><rect x="24" y="40" width="46" height="8" fill="#151515"/></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><g stroke="#151515" stroke-width="2" fill="none"><path d="M120 34 V50 M40 50 H200 M40 50 V62 M120 50 V62 M200 50 V62"/></g><rect x="90" y="8" width="60" height="26" fill="#f76693" stroke="#151515" stroke-width="2"/><g fill="#fff" stroke="#151515" stroke-width="2"><rect x="14" y="62" width="52" height="26"/><rect x="94" y="62" width="52" height="26"/><rect x="174" y="62" width="52" height="26"/></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><g stroke="#151515" stroke-width="2" fill="#fff"><rect x="12" y="12" width="64" height="36"/><rect x="88" y="12" width="64" height="36"/><rect x="164" y="12" width="64" height="36"/><rect x="12" y="58" width="64" height="30"/><rect x="88" y="58" width="64" height="30"/><rect x="164" y="58" width="64" height="30"/></g><g fill="#f76693" stroke="#151515" stroke-width="2"><rect x="20" y="36" width="30" height="8" rx="4"/><rect x="96" y="36" width="30" height="8" rx="4"/><rect x="172" y="36" width="30" height="8" rx="4"/></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><g stroke="#151515" stroke-width="2"><rect x="12" y="30" width="62" height="30" rx="15" fill="#f76693"/><rect x="88" y="30" width="62" height="30" rx="15" fill="#151515"/><rect x="164" y="30" width="62" height="30" rx="15" fill="#ddd"/></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><g stroke="#151515" stroke-width="2"><rect x="10" y="20" width="40" height="60" fill="#151515"/><rect x="56" y="20" width="40" height="60" fill="#f76693"/><rect x="102" y="20" width="40" height="60" fill="#f65c00"/><rect x="148" y="20" width="40" height="60" fill="#fff"/><rect x="194" y="20" width="36" height="60" fill="#bbb"/></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect x="10" y="10" width="106" height="80" fill="#fff" stroke="#151515" stroke-width="2"/><rect x="124" y="10" width="106" height="80" fill="#fff" stroke="#151515" stroke-width="2"/><g font-family="DM Sans,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="63" y="56" font-size="34" fill="#151515">Aa</text><text x="177" y="56" font-size="34" fill="#d6d6d6">Aa</text></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect x="12" y="12" width="150" height="18" fill="#151515"/><rect x="12" y="40" width="100" height="11" fill="#151515" opacity=".7"/><rect x="12" y="60" width="180" height="6" fill="#999"/><rect x="12" y="72" width="170" height="6" fill="#999"/><rect x="12" y="84" width="120" height="6" fill="#999"/><circle cx="212" cy="21" r="8" fill="#f76693" stroke="#151515" stroke-width="2"/></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><g stroke="#151515" stroke-width="2" fill="#fff"><circle cx="32" cy="50" r="14"/><circle cx="120" cy="50" r="14"/></g><circle cx="208" cy="50" r="16" fill="#f76693" stroke="#151515" stroke-width="2"/><path d="M200 50 l6 6 l11 -12" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#151515" stroke-width="2" fill="none"><path d="M48 50 H104 M136 50 H190"/><path d="M98 44 l8 6 l-8 6 M184 44 l8 6 l-8 6"/></g></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect x="40" y="22" width="160" height="56" rx="10" fill="#fff" stroke="#151515" stroke-width="2"/><g font-family="DM Sans,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="105" y="58" font-size="22" fill="#151515">WCAG AA</text></g><circle cx="176" cy="50" r="13" fill="#f76693" stroke="#151515" stroke-width="2"/><path d="M170 50 l5 5 l9 -10" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+];
+let tipIdx=-1;
+function renderTip(){
+  const box=$("#stmtTip"); if(!box) return;
+  const items=t("stmtItems");
+  $("#stmtC").innerHTML=items.map((x,i)=>`<li><button type="button" data-tip="${i}" aria-expanded="${i===tipIdx}" aria-controls="stmtTip">${x[0]}</button></li>`).join("");
+  $$("#stmtC [data-tip]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tip;tipIdx=(tipIdx===i)?-1:i;renderTip();if(tipIdx>=0){box.classList.remove("pop");void box.offsetWidth;box.classList.add("pop");}}));
+  box.hidden=tipIdx<0;
+  if(tipIdx>=0){$("#tipV").innerHTML=TV[tipIdx];$("#tipT").textContent=items[tipIdx][0];$("#tipP").textContent=items[tipIdx][1];}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tipIdx>=0&&!openCase){tipIdx=-1;renderTip();}});
+const MV=[
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect class="bar" x="10" y="10" width="220" height="20" fill="#151515"/><rect class="bar" x="10" y="40" width="140" height="20" fill="#151515" style="transition-delay:.15s"/><rect class="bar" x="10" y="70" width="60" height="20" fill="#f76693" stroke="#151515" stroke-width="2" style="transition-delay:.3s"/></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><line x1="10" y1="90" x2="230" y2="90" stroke="#151515" stroke-width="2"/><polyline class="draw" points="12,76 52,66 92,70 132,44 172,36 226,12" fill="none" stroke="#f76693" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="226" cy="12" r="6" fill="#151515"/></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><line x1="10" y1="92" x2="230" y2="92" stroke="#151515" stroke-width="2"/><rect class="vb" x="20" y="14" width="38" height="78" fill="#151515"/><rect class="vb" x="76" y="34" width="38" height="58" fill="#151515" style="transition-delay:.12s"/><rect class="vb" x="132" y="52" width="38" height="40" fill="#151515" style="transition-delay:.24s"/><rect class="vb" x="188" y="68" width="38" height="24" fill="#f76693" stroke="#151515" stroke-width="2" style="transition-delay:.36s"/></svg>`,
+ `<svg viewBox="0 0 240 100" aria-hidden="true"><rect x="10" y="10" width="150" height="30" rx="15" fill="#fff" stroke="#151515" stroke-width="2"/><circle cx="30" cy="25" r="7" fill="none" stroke="#151515" stroke-width="2"/><line x1="35" y1="30" x2="40" y2="35" stroke="#151515" stroke-width="2"/><rect x="50" y="21" width="60" height="8" fill="#151515"/><polyline class="draw" points="12,86 60,76 108,80 156,58 204,46 228,34" fill="none" stroke="#f76693" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+];
+const MCHIPS={es:[["Clics en el botón principal","Hasta dónde baja la gente","Costo por contacto"],["Visitas desde Google","Páginas por sesión","Velocidad de carga"],["Carrito → checkout","Abandono en el pago","Ticket promedio","Recompra"],["Búsquedas de tu nombre","Encuesta a clientes","Tiempo por pieza nueva"]],en:[["Clicks on the main button","How far people scroll","Cost per lead"],["Visits from Google","Pages per session","Loading speed"],["Cart → checkout","Payment drop-off","Average order value","Repeat purchases"],["Searches for your name","Customer survey","Time per new piece"]]};
+const ORDER=["Daiwa","Shippu","Late-Nola","BBVA","Ecommerce"];
+CASES.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
 
-    <div class="portfolio-content">
-      <div class="portfolio-grid">
-        <!-- CARDS -->
-        <a href="/shippu.html" class="card card-chica">
-          <img src="/imagenes/shippu.png" alt="Shippu project" class="card-img" />
-          <div class="card-titulo">Shippu</div>
-          <div class="card-desc">Branding for the creative studio Shippu and its website design.</div>
-        </a>
+const T = {
+es:{
+ nMet:"métricas",demoT:"Lo mismo, con y sin diseñador.",demoP:"La misma pantalla antes y después de pasar por mis manos. Cambiá entre tienda y servicio, y entre sin orden y con orden.",hs1:"Soy diseñador UX/UI con más de 5 años de experiencia trabajando en uno de los e-commerce más grandes de Argentina.",hs2:"No diseño por decorar pantallas ni hago webs para que queden lindas en un portfolio. Diseño experiencias digitales que tienen un objetivo: que tu negocio se vea profesional, que tus clientes entiendan lo que ofrecés y que comprar sea una decisión fácil.",hs3:"Trabajo con estrategia, diseño, tecnología e inteligencia artificial. Uso cada herramienta para hacer mejor el trabajo, no para reemplazar lo que realmente importa: el criterio detrás de cada decisión.",hs4:"No necesitás otra web hecha con una plantilla. Necesitás una que esté a la altura de tu negocio.",stmtT:"Yo sí soy diseñador.",stmtL:"Yo sí soy diseñador. No descubrí la IA ayer: una cosa es saber usar una herramienta y otra muy distinta es saber diseñar.",stmtP0:"Acá hay años de estudio, práctica y experiencia, y un porqué detrás de cada decisión, incluso las que parecen imperceptibles para quien no sabe dónde mirar.",stmtItems:[["Criterio visual", "Decidir qué se ve primero, qué acompaña y qué sobra, para que el ojo sepa adónde ir."], ["Arquitectura de información", "Ordenar el contenido para que cada persona encuentre lo que busca en pocos clics."], ["Sistemas de diseño", "Reglas y piezas reutilizables: la web crece sin que cada página salga distinta."], ["Componentes en Figma", "Botones, tarjetas y campos armados una sola vez, con todos sus estados, y usados en todo el sitio."], ["Teoría del color", "Elegir colores que combinan, comunican la marca y guían la atención."], ["Contraste", "La diferencia entre el texto y el fondo. Si es poca, mucha gente no puede leer."], ["Jerarquía", "Títulos, subtítulos y texto con tamaños distintos para que se entienda en qué orden leer."], ["Usabilidad", "Que la persona logre lo que vino a hacer sin pensar y sin equivocarse."], ["Accesibilidad WCAG", "Las pautas internacionales para que cualquiera pueda usar la web, también quien tiene una discapacidad."]],stmtH:"Tocá cada concepto para ver qué significa.",stmtP1:"Si te hablo de WCAG es porque una web no solo tiene que verse bien: tiene que funcionar, ser intuitiva y ser accesible para las personas que la usan.",stmtP2:"La IA es una herramienta espectacular, pero no reemplaza el criterio de quien sabe qué está haciendo. Hay una diferencia enorme entre contratar a un profesional y pedirle a tu primo, que «sabe de computadoras», que te arme una web. Esa diferencia se nota en cada detalle.",stmtQ:"Que algo se vea lindo es una parte del trabajo. Saber por qué funciona, cómo y para quién es diseño de verdad.",mDeckL:"Métricas por tipo de servicio",mHint:"Deslizá la tarjeta o tocá las flechas",mShort:["De cada 100 visitas, ¿cuántas dejan su contacto o compran?","¿Cuántas visitas se vuelven consultas o ventas?","¿Cuánto ingreso deja cada visita a la tienda?","¿Te reconocen y te recuerdan en todos lados?"],seeAll:"Ver todo lo que incluye",seeLess:"Ver menos",nz2:"¡NUEVO!",band1:["Más consultas","Más ventas","Menos dudas","Cada decisión con su métrica"],band2:["Línea base","Una métrica principal","Una hipótesis por decisión","Medición a 30, 60 y 90 días"],
+ mT:"Si no se mide, <em class='pk'>no sabés si funcionó.</em>",
+ mP:"Muchos prometen mejorar tu negocio, pero casi nadie explica qué mide, cuánto tarda en verse o qué hace si no funciona. Yo lo explico antes de empezar.",
+ mSteps:[["Línea base", "Antes de tocar nada anoto cómo estás hoy: visitas, conversión, velocidad y consultas. Sin punto de partida no se puede demostrar ninguna mejora."], ["Una métrica principal", "Elegimos juntos el número más cercano a tu facturación: ventas, consultas o contactos. El diseño apunta a ese número."], ["Una hipótesis por decisión", "Cada decisión importante queda escrita: qué cambio, a quién afecta y qué espero que pase con el número."], ["Mido a 30, 60 y 90 días", "Comparo contra la línea base. Si algo no mueve el número, lo corrijo. Si funciona, lo repito."]],
+ mRows:[["Landing page","Tasa de conversión: de cada 100 visitas, cuántas dejan un contacto o compran.","Clics en el botón principal, hasta dónde baja la gente en la página y costo por contacto si hay publicidad."],["Sitio web","Consultas o ventas que llegan desde el sitio, sobre el total de visitas.","Visitas desde Google, páginas vistas por sesión y velocidad de carga (LCP, INP y CLS)."],["Tienda online","Ingresos por visita: conversión por ticket promedio.","Paso del carrito al checkout, abandono en el pago, ticket promedio y recompra."],["Marca","Que te reconozcan y te recuerden, con coherencia en todos tus puntos de contacto.","Búsquedas de tu nombre en Google, una encuesta corta a tus clientes y cuánto tardás en armar una pieza nueva."]],
+ mMain:"Métrica principal",mMore:"También miro",
+ hT:"No prometo un porcentaje <em class='pk'>antes de ver tus datos.</em>",
+ hP:"Un número prometido sin línea base es puro marketing. Lo que sí te prometo: te digo qué voy a medir, con qué herramientas (GA4, Search Console, mapas de calor) y cuándo lo revisamos. Para eso necesito acceso a tus datos de visitas y ventas. Si la web no mueve el número, lo vas a ver y lo corrijo.",
+ evP:"Así lo medí en mis casos: usuarios únicos y solicitudes por país a 90 días en Shippu; páginas exploradas por sesión y visitas orgánicas en Daiwa.",
+ fT:"Un presente y <em class='pk'>un futuro.</em>",
+ fP:"La web es el punto de partida. Con los datos reales de las primeras semanas se ve qué mejorar para que siga vendiendo más.",
+ nowT:"Presente: lo que recibís al lanzar",nextT:"Futuro: lo que se hace con los datos",
+ now:["Tu web o tu marca terminada, probada en celu, tablet y desktop","Un sistema de diseño: colores, botones y componentes con reglas","La medición configurada y la línea base anotada","Documentación para que puedas usarla y editarla"],
+ next:["Revisión mensual: qué subió, qué bajó y por qué", "Mejoras ordenadas por impacto en tu facturación", "Pruebas A/B de títulos, botones y recorridos", "Páginas y campañas nuevas sin rehacer nada, porque el sistema ya está armado", "IA bien usada a medida que aparecen herramientas nuevas"],
+ grow:{n:"Acompañamiento mensual",f:"Para que la web siga trabajando para tu negocio después del lanzamiento.",t:"Mínimo 3 meses, para completar un ciclo de medición",i:["Reporte mensual con tus métricas, en lenguaje claro","2 mejoras por mes, elegidas por impacto","1 prueba A/B por mes","Mantenimiento y soporte","Prioridad en mi calendario"]},
+ perMonth:"/ mes",growBtn:"Sumar acompañamiento",
+ logoTag:"diseño",nServ:"servicios",nProc:"proceso",nWork:"trabajos",nFaq:"preguntas",nCta:"Pedir presupuesto",
+ status:"Tomando proyectos nuevos",
+ h1:"Diseño que trabaja para <em class='pk'>tu negocio.</em>",
+ sub:"",
+ ctaA:"Ver mis casos",ctaB:"Ver servicios",
+ fichaT:"Quién diseña tu proyecto",fichaRole:"Product Designer · Buenos Aires",
+ ficha:[["Lic. en Diseño Gráfico y en Diseño Multimedia", "UADE"], ["+5 años en uno de los e-commerce más grandes de Argentina", "Diseño de producto y sistemas de diseño, con millones de usuarios y equipos grandes."], ["Trabajo yo solo", "El diseño, el desarrollo y la medición los hago yo. No hay intermediarios ni nadie a quien consultar, así que decido y avanzo."], ["Mi trabajo de todos los días es que la empresa venda más", "Lo mismo que voy a hacer con tu negocio."]],
+ argLab:"Por qué conmigo",
+ argT:"Usar IA sin ser diseñador es <em class='pk'>desaprovechar</em> lo que viene.",
+ argP:"Hoy cualquiera arma una web con IA en minutos, y queda igual a todas. La IA maqueta rápido, pero no sabe qué es lo importante en cada pantalla ni qué hace dudar a tu cliente. Eso lo defino yo.",
+ demoA:"Sin orden",demoAt:"IA sola",demoAq:"¿Cuál toco primero?",demoB:"Con orden",demoBt:"IA + diseñador",demoBq:"Una acción principal. El resto acompaña.",
+ exA:"Tienda online",exB:"Servicio",s_tg:"Envío gratis",s_t:"Zapatillas Runner",s_pr:"$ 89.900",s_ds:"Livianas, con amortiguación y suela antideslizante. Talles 35 al 46.",s_b1:"Comprar ahora",s_b2:"Agregar al carrito",s_b3:"Guardar para después",s_b4:"Consultar",p_tg:"Más elegido",p_t:"Plan Pro",p_pr:"$ 19.900 / mes",p_f1:"Hasta 5 usuarios",p_f2:"Reportes mensuales",p_f3:"Soporte por mail",p_f4:"Integraciones con otras apps",p_f5:"Exportar a PDF y Excel",p_b1:"Empezar ahora",p_b2:"Ver todos los planes",p_b3:"Hablar con ventas",p_b4:"Descargar PDF",notes:{"shop": {"A": [["Jerarquía", "Título, precio y descripción pesan lo mismo: ¿qué miro primero?"], ["Etiquetas", "Tres mensajes gritando a la vez: envío, descuento y novedad"], ["Acciones", "Cuatro botones en cuatro colores"]], "B": [["Jerarquía", "Primero el producto, después el precio, después el detalle"], ["Etiqueta", "Una sola, chica, para el dato que ayuda a decidir: envío gratis"], ["Acción", "Un botón principal. El segundo, con borde. El resto, un link"]]}, "plan": {"A": [["Jerarquía", "El precio es lo más chico y todo el texto pesa igual"], ["Etiquetas", "Descuento, novedad y «más elegido» compiten entre sí"], ["Contenido", "Cinco beneficios en negrita: no se distingue ninguno"]], "B": [["Jerarquía", "Nombre, precio y recién después los beneficios"], ["Etiqueta", "Solo «Más elegido», que es lo que ayuda a decidir"], ["Contenido", "Tres beneficios que importan. Lo demás, en la comparación"]]}},
+ 
+ workLab:"Casos",workT:"Lo que ya construí.",
+ workP:"Proyectos reales. Abrí cualquiera para ver el problema, lo que hice y cómo quedó, sin salir de esta página.",
+ did:"Lo que hice",open:"Ver el caso",personal:"caso personal",
+ cResults:"Resultados",cProblem:"El problema",cFound:"Lo que encontré",cTest:"Cómo lo probé",cFinal:"Qué quedó",cLearn:"Lo que aprendí",cRole:"Rol",cFocus:"Foco",cType:"Tipo",
+ cWant:"¿Querés algo así para tu negocio?",cWantBtn:"Quiero algo así",closeL:"Cerrar",
+ seen:n=>`Vi el caso ${n} y quiero algo parecido para mi negocio.`,
+ svcLab:"Servicios",svcT:"Elegí qué necesitás.",
+ svcP:"Alcance claro y plazos definidos. Contame qué necesitás y te paso el presupuesto en menos de 24 horas.",undecT:"¿Todavía no te decidiste? Contame tu caso y te digo cuál te conviene.",undecBtn:"Contame tu caso",
+ from:"desde",ask:"Pedir este plan",popular:"el más pedido",
+ landing:{n:"Landing page",f:"Una oferta, un producto o un evento.",t:"5–7 días",i:["Diseño a medida en Figma","Desarrollo responsive","Estructura armada para que la gente contacte o compre","Formulario de contacto y botón de WhatsApp","Publicación y 15 días de ajustes"]},
+ web:{n:"Sitio web",f:"Tu negocio completo, con identidad propia.",t:"2–3 semanas",i:["Hasta 6 páginas con diseño a medida","Sistema de diseño: color, tipografía y componentes","Versión en dos idiomas, si la necesitás","SEO base y velocidad optimizada","Te enseño a editar el contenido"]},
+ brand:{n:"Branding",f:"Marca nueva o renovada, lista para usar.",t:"1–2 semanas",i:["Logo y variantes","Paleta y tipografías","Manual de marca breve en PDF","Kit para redes sociales","Archivos finales listos para imprimir y publicar"]},
+ pack:{n:"Marca + web",f:"Marca y web juntas, coherentes entre sí.",t:"3–4 semanas",i:["Branding completo","Sitio web de hasta 6 páginas","Marca y web diseñadas como un solo sistema","Prioridad en mi calendario","30 días de soporte tras el lanzamiento"]},
+ extras:"<b>Extras:</b> redacción de textos, fotos y contenido, tienda online, mantenimiento mensual y landing adicionales. Se cotizan aparte.",
+ procLab:"Cómo trabajo",procT:"Así trabajo, <em class='pk'>paso a paso.</em>",procP:"Trabajo solo, así que hablás directo conmigo. Lo que decidimos en una reunión, lo diseño al día siguiente.",
+ steps:[["Entiendo tu negocio", "Hablamos de qué vendés, a quién y qué número querés mover. Con eso defino qué tiene que hacer la web."], ["Ordeno", "Defino qué va primero, cuál es la acción principal y qué sobra. Es la parte que la IA sola no resuelve."], ["Diseño y maqueta con IA", "Uso IA para armar borradores y probar opciones rápido. Después reviso, corrijo y fijo reglas de colores, botones y componentes para que todo el sitio se comporte igual."], ["Lanzamiento y medición", "Publico, pruebo en celu y en compu, y dejo la medición andando para comparar con tu línea base."]],
+ faqLab:"Preguntas",faqT:"Antes de escribirme.",
+ faq:[["¿Cómo sé si la web funcionó?", "Antes de arrancar anoto tu línea base y elegimos una métrica principal. A los 30, 60 y 90 días la comparo. Si no se movió, te lo digo y lo corrijo. Para eso necesito acceso a tus datos de visitas y ventas."], ["¿Qué hace la IA y qué hacés vos?", "La IA arma borradores y opciones muy rápido, pero no diseña al 100%. Yo defino la dirección, el orden y las reglas, elijo lo que sirve, corrijo lo que no y reviso todo. Vos ganás tiempo y recibís una web hecha para vender."], ["¿Cómo se paga?", "50% para empezar y 50% al entregar. Trabajo con transferencia o los medios que prefieras, y te paso todo por escrito antes de arrancar."], ["¿Incluye dominio y hosting?", "Te ayudo a elegirlos y configurarlos. Quedan a tu nombre y los pagás directamente vos, así la web siempre es tuya."], ["¿Voy a poder editar la web después?", "Sí. Te dejo el sitio documentado y, en el plan Sitio web, te enseño a cambiar textos e imágenes. Si preferís, también puedo encargarme yo con mantenimiento mensual."], ["¿Trabajás con clientes de otros países?", "Sí. Trabajo en español e inglés y puedo hacer sitios en los dos idiomas."]],
+ cLab:"Contacto",cT:"Hablemos de tu <em class='pk'>proyecto.</em>",cP:"Completá esto y te armo un mensaje listo para enviar. Respondo en menos de 24 horas.",
+ fName:"Nombre",fSvc:"Qué necesitás",fMsg:"Contame del proyecto",fBtn:"Armar mensaje",
+ oLab:"Tu mensaje",oHint:"Pegalo en un mail o en WhatsApp. Mi mail:",copyB:"Copiar mensaje",copyM:"Copiar mail",mailGo:"Abrir mail",copied:"Copiado",copyFail:"Seleccioná y copiá a mano",
+ other:"Otra cosa / a medida",
+ greet:n=>`Hola Agus, soy ${n||"[tu nombre]"}.`,want:s=>`Me interesa: ${s}.`,about:"Sobre mi proyecto:",empty:"(contame un poco más)",
+ where:"Buenos Aires, Argentina",title:"dim•ar diseño"
+},
+en:{
+ nMet:"metrics",demoT:"The same thing, with and without a designer.",demoP:"The same screen before and after it goes through my hands. Switch between store and service, and between no order and with order.",hs1:"I'm a UX/UI designer with more than 5 years of experience working at one of the biggest e-commerce companies in Argentina.",hs2:"I don't design to decorate screens, and I don't build sites that just look good in a portfolio. I design digital experiences with a goal: that your business looks professional, that your customers understand what you offer and that buying is an easy decision.",hs3:"I work with strategy, design, technology and artificial intelligence. I use every tool to do better work, not to replace what really matters: the judgment behind every decision.",hs4:"You don't need another site built from a template. You need one that's up to the level of your business.",stmtT:"I really am a designer.",stmtL:"I really am a designer. I didn't discover AI yesterday: knowing how to use a tool is one thing, knowing how to design is another.",stmtP0:"There are years of study, practice and experience here, and a reason behind every decision, even the ones that look imperceptible to someone who doesn't know where to look.",stmtItems:[["Visual judgment", "Deciding what is seen first, what supports it and what goes, so the eye knows where to go."], ["Information architecture", "Organizing content so everyone finds what they need in a few clicks."], ["Design systems", "Reusable rules and pieces: the site grows without every page coming out different."], ["Figma components", "Buttons, cards and fields built once, with all their states, and used across the whole site."], ["Color theory", "Choosing colors that work together, convey the brand and guide attention."], ["Contrast", "The difference between text and background. When it's low, many people can't read it."], ["Hierarchy", "Titles, subtitles and text in different sizes so the reading order is clear."], ["Usability", "That people get done what they came to do, without thinking and without mistakes."], ["WCAG accessibility", "The international guidelines so anyone can use the site, including people with disabilities."]],stmtH:"Tap each concept to see what it means.",stmtP1:"If I talk about WCAG, it's because a site doesn't just have to look good: it has to work, be intuitive and be accessible to the people who use it.",stmtP2:"AI is a spectacular tool, but it doesn't replace the judgment of someone who knows what they're doing. There's a huge difference between hiring a professional and asking your cousin, who “knows computers”, to build you a site. That difference shows in every detail.",stmtQ:"Making something look nice is one part of the job. Knowing why it works, how and for whom is real design.",mDeckL:"Metrics by type of service",mHint:"Swipe the card or tap the arrows",mShort:["Out of every 100 visits, how many leave a contact or buy?","How many visits turn into inquiries or sales?","How much revenue does each store visit bring?","Do people recognize and remember you everywhere?"],seeAll:"See everything included",seeLess:"See less",nz2:"NEW!",band1:["More inquiries","More sales","Fewer doubts","Every decision tied to a metric"],band2:["Baseline","One main metric","One hypothesis per decision","Measured at 30, 60 and 90 days"],
+ mT:"If it isn't measured, <em class='pk'>you can't tell if it worked.</em>",
+ mP:"Many people promise to improve your business, but almost nobody explains what they measure, how long it takes to show or what they do if it doesn't work. I explain it before we start.",
+ mSteps:[["Baseline", "Before touching anything I write down where you stand today: visits, conversion, speed and inquiries. Without a starting point, no improvement can be shown."], ["One main metric", "Together we pick the number closest to your revenue: sales, inquiries or leads. The design aims at that number."], ["A hypothesis per decision", "Every important decision is written down: what I change, who it affects and what I expect to happen to the number."], ["I measure at 30, 60 and 90 days", "I compare against the baseline. If something doesn't move the number, I fix it. If it works, I repeat it."]],
+ mRows:[["Landing page","Conversion rate: out of every 100 visits, how many leave a contact or buy.","Clicks on the main button, how far people scroll and cost per lead if there are ads."],["Website","Inquiries or sales coming from the site, out of total visits.","Visits from Google, pages per session and loading speed (LCP, INP and CLS)."],["Online store","Revenue per visit: conversion times average order value.","Cart to checkout rate, payment drop-off, average order value and repeat purchases."],["Brand","Being recognized and remembered, with consistency across all your touchpoints.","Searches for your name on Google, a short customer survey and how long a new piece takes to produce."]],
+ mMain:"Main metric",mMore:"Also tracked",
+ hT:"I don't promise a percentage <em class='pk'>before seeing your data.</em>",
+ hP:"A promised number without a baseline is just marketing. What I do promise: I tell you what I'll measure, with which tools (GA4, Search Console, heatmaps) and when we review it. For that I need access to your traffic and sales data. If the site doesn't move the number, you'll see it and I'll fix it.",
+ evP:"That's how I measured my own cases: unique users and requests by country at 90 days for Shippu; pages explored per session and organic visits for Daiwa.",
+ fT:"A present and <em class='pk'>a future.</em>",
+ fP:"The site is the starting point. The real data from the first weeks shows what to improve so it keeps selling more.",
+ nowT:"Present: what you get at launch",nextT:"Future: what you do with the data",
+ now:["Your site or brand finished and tested on phone, tablet and desktop","A design system: colors, buttons and components with rules","Measurement set up and the baseline recorded","Documentation so you can use and edit it"],
+ next:["Monthly review: what went up, what went down and why", "Improvements ordered by impact on your revenue", "A/B tests on headlines, buttons and flows", "New pages and campaigns without rebuilding anything, because the system is already in place", "AI used well as new tools appear"],
+ grow:{n:"Monthly support",f:"So the site keeps working for your business after launch.",t:"3-month minimum, to complete a measurement cycle",i:["Monthly report with your metrics, in plain language","2 improvements per month, chosen by impact","1 A/B test per month","Maintenance and support","Priority in my calendar"]},
+ perMonth:"/ month",growBtn:"Add monthly support",
+ logoTag:"design",nServ:"services",nProc:"process",nWork:"work",nFaq:"faq",nCta:"Get a quote",
+ status:"Taking on new projects",
+ h1:"Design that works for <em class='pk'>your business.</em>",
+ sub:"",
+ ctaA:"See my cases",ctaB:"See services",
+ fichaT:"Who designs your project",fichaRole:"Product Designer · Buenos Aires",
+ ficha:[["Bachelor's in Graphic Design and in Multimedia Design", "UADE"], ["5+ years at one of Argentina's biggest e-commerce companies", "Product design and design systems, with millions of users and large teams."], ["I work alone", "I do the design, the development and the measurement myself. No middlemen and nobody to check with, so I decide and move."], ["My daily job is helping the company sell more", "The same thing I'll do for your business."]],
+ argLab:"Why work with me",
+ argT:"Using AI without being a designer <em class='pk'>wastes</em> what's coming.",
+ argP:"Anyone can build a website with AI in minutes now, and it ends up looking like all the others. AI drafts fast, but it doesn't know what matters on each screen or what makes your customer hesitate. I define that.",
+ demoA:"No order",demoAt:"AI alone",demoAq:"Which one do I tap first?",demoB:"With order",demoBt:"AI + designer",demoBq:"One main action. The rest supports it.",
+ exA:"Online store",exB:"Service",s_tg:"Free shipping",s_t:"Runner sneakers",s_pr:"$ 89.90",s_ds:"Lightweight, cushioned, with a non-slip sole. Sizes 5 to 12.",s_b1:"Buy now",s_b2:"Add to cart",s_b3:"Save for later",s_b4:"Ask a question",p_tg:"Most popular",p_t:"Pro plan",p_pr:"$ 19.90 / mo",p_f1:"Up to 5 users",p_f2:"Monthly reports",p_f3:"Email support",p_f4:"Integrations with other apps",p_f5:"Export to PDF and Excel",p_b1:"Start now",p_b2:"See all plans",p_b3:"Talk to sales",p_b4:"Download PDF",notes:{"shop": {"A": [["Hierarchy", "Title, price and description weigh the same: what do I read first?"], ["Labels", "Three messages shouting at once: shipping, discount and new"], ["Actions", "Four buttons in four colors"]], "B": [["Hierarchy", "Product first, then price, then detail"], ["Label", "Just one, small, for the fact that helps decide: free shipping"], ["Action", "One main button. The second, outlined. The rest, a link"]]}, "plan": {"A": [["Hierarchy", "Price is the smallest thing and all the text weighs the same"], ["Labels", "Discount, new and “most popular” compete with each other"], ["Content", "Five benefits in bold: none stands out"]], "B": [["Hierarchy", "Name, price and only then the benefits"], ["Label", "Only “Most popular”, the one that helps decide"], ["Content", "Three benefits that matter. The rest, in the comparison"]]}},
+ 
+ workLab:"Cases",workT:"What I've already built.",
+ workP:"Real projects. Open any of them to see the problem, what I did and how it turned out, without leaving this page.",
+ did:"What I did",open:"View case",personal:"personal case",
+ cResults:"Results",cProblem:"The problem",cFound:"What I found",cTest:"How I tested it",cFinal:"What shipped",cLearn:"What I learned",cRole:"Role",cFocus:"Focus",cType:"Type",
+ cWant:"Want something like this for your business?",cWantBtn:"I want this",closeL:"Close",
+ seen:n=>`I saw the ${n} case and I'd like something similar for my business.`,
+ svcLab:"Services",svcT:"Pick what you need.",
+ svcP:"Clear scope and defined timelines. Tell me what you need and I'll send you a quote within 24 hours.",undecT:"Still not sure? Tell me about your case and I'll tell you which one fits.",undecBtn:"Tell me your case",
+ from:"from",ask:"Ask for this plan",popular:"most requested",
+ landing:{n:"Landing page",f:"One offer, one product or one event.",t:"5–7 days",i:["Custom design in Figma","Responsive development","A structure built so people get in touch or buy","Contact form and WhatsApp button","Launch plus 15 days of adjustments"]},
+ web:{n:"Website",f:"Your whole business, with its own identity.",t:"2–3 weeks",i:["Up to 6 custom-designed pages","Design system: color, type and components","Two-language version if you need it","Base SEO and optimized speed","I teach you how to edit the content"]},
+ brand:{n:"Branding",f:"A new or refreshed brand, ready to use.",t:"1–2 weeks",i:["Logo and variants","Palette and typefaces","Short brand guide in PDF","Social media kit","Final files ready to print and publish"]},
+ pack:{n:"Brand + website",f:"Brand and site together, consistent with each other.",t:"3–4 weeks",i:["Full branding","Website of up to 6 pages","Brand and site designed as one system","Priority in my calendar","30 days of support after launch"]},
+ extras:"<b>Extras:</b> copywriting, photos and content, online store, monthly maintenance and additional landing pages. Quoted separately.",
+ procLab:"How I work",procT:"How I work, <em class='pk'>step by step.</em>",procP:"I work alone, so you talk directly to me. What we decide in a meeting, I design the next day.",
+ steps:[["I understand your business", "We talk about what you sell, to whom, and which number you want to move. With that I define what the site has to do."], ["I put things in order", "I define what goes first, which action is the main one and what goes. It's the part AI alone doesn't solve."], ["Design and drafts with AI", "I use AI to draft and try options fast. Then I review, fix and set rules for colors, buttons and components so the whole site behaves the same."], ["Launch and measurement", "I publish, test on phone and desktop, and leave measurement running to compare against your baseline."]],
+ faqLab:"FAQ",faqT:"Before you write to me.",
+ faq:[["How will I know the site worked?", "Before we start I record your baseline and we pick one main metric. At 30, 60 and 90 days I compare against it. If it didn't move, I tell you and I fix it. For that I need access to your traffic and sales data."], ["What does the AI do and what do you do?", "AI drafts layouts and options very fast, but it doesn't design 100%. I set the direction, the order and the rules, pick what works, fix what doesn't and review everything. You save time and get a site made to sell."], ["How does payment work?", "50% to start and 50% on delivery. I work with bank transfer or whatever you prefer, and I put everything in writing before we begin."], ["Are the domain and hosting included?", "I help you choose and set them up. They stay in your name and you pay for them directly, so the site is always yours."], ["Will I be able to edit the site afterwards?", "Yes. I hand the site over documented and, in the Website plan, I teach you to change text and images. If you prefer, I can also handle it with monthly maintenance."], ["Do you work with clients from other countries?", "Yes. I work in Spanish and English and can build sites in both languages."]],
+ cLab:"Contact",cT:"Let's talk about your <em class='pk'>project.</em>",cP:"Fill this in and I'll put together a message ready to send. I reply within 24 hours.",
+ fName:"Name",fSvc:"What do you need",fMsg:"Tell me about the project",fBtn:"Build message",
+ oLab:"Your message",oHint:"Paste it into an email or WhatsApp. My email:",copyB:"Copy message",copyM:"Copy email",mailGo:"Open email",copied:"Copied",copyFail:"Select and copy it by hand",
+ other:"Something else / custom",
+ greet:n=>`Hi Agus, I'm ${n||"[your name]"}.`,want:s=>`I'm interested in: ${s}.`,about:"About my project:",empty:"(tell me a bit more)",
+ where:"Buenos Aires, Argentina",title:"dim•ar design"
+}};
 
-        <a href="/daiwa.html" class="card card-media">
-          <img src="/imagenes/daiwagrande.png" alt="Daiwa project" class="card-img" />
-          <div class="card-titulo">Integral Center Daiwa</div>
-          <div class="card-desc">Branding and website design for Centro Daiwa, including a virtual classroom.</div>
-        </a>
+let lang="es", lastFocus=null, openCase=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const t=k=>T[lang][k];
+const fmt=n=>n.toLocaleString(lang==="es"?"es-AR":"en-US");
+const cname=c=>c.name?c.name[lang]:c.id;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-        <a href="/farmacity.html" class="card card-alta">
-          <img src="/imagenes/farma.svg" alt="Farmacity project" class="card-img" />
-          <div class="card-titulo">Farmacity</div>
-          <div class="card-desc">A collection of what I believe are my best works during my time at Farmacity.</div>
-        </a>
+function galHTML(c){
+  const g=GAL[c.id]; if(!g) return "";
+  const i=lang==="es"?1:2;
+  return g.map((b,bi)=>{
+    const figs=b.items.map(it=>`<figure class="fig"><div class="imw"><img src="${it[0]}" alt="${esc(it[i])}" loading="lazy"></div><figcaption>${esc(it[i])}</figcaption></figure>`).join("");
+    if(b.car) return `<div class="gal"><div class="gh"><h3>${esc(b.t[lang])}</h3><div class="carb"><button type="button" data-car="-1" aria-label="${lang==="es"?"Anterior":"Previous"}">←</button><button type="button" data-car="1" aria-label="${lang==="es"?"Siguiente":"Next"}">→</button></div></div><div class="car" tabindex="0" role="region" aria-label="${esc(b.t[lang])}">${figs}</div></div>`;
+    return `<div class="gal"><h3>${esc(b.t[lang])}</h3><div class="fgrid c${b.cols||1}${b.small?" sm":""}">${figs}</div></div>`;
+  }).join("");
+}
+function renderSheet(){
+  const c=CASES.find(x=>x.id===openCase); if(!c) return;
+  const d=c[lang], personal=/personal/i.test(d.status);
+  $("#sCrumb").textContent=`${t("workLab")} / ${cname(c)}`;
+  $("#sBody").innerHTML=`
+   <div class="sh"><span class="lab" style="color:var(--muted)">${esc(d.type)}</span><h2 id="sName">${esc(cname(c))}</h2><p class="i">${esc(d.intro)}</p></div>
+   ${c.img?`<img class="shim" src="${c.img}" alt="">`:""}
+   ${d.results?`<div class="sec results"><h3>${t("cResults")}</h3><ul>${d.results.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   <div class="meta"><div><small class="lab">${t("cRole")}</small><b>${esc(d.role)}</b></div><div><small class="lab">${t("cFocus")}</small><b>${esc(d.focus)}</b></div><div><small class="lab">${t("cType")}</small><b>${esc(d.status)}</b></div></div>
+   ${galHTML(c)}
+   <div class="sec"><h3>${t("cProblem")}</h3><p>${esc(d.thinking)}</p><ul>${d.chain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="sec"><h3>${t("cFound")}</h3><p>${esc(d.analysis)}</p><dl>${d.list.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>
+   <div class="sec"><h3>${t("cTest")}</h3><p>${esc(d.testing)}</p><ul>${d.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="sec"><h3>${t("cFinal")}</h3><p>${esc(d.final)}</p></div>
+   <div class="learn"><span class="lab">${t("cLearn")}</span><h3>${esc(d.learning)}</h3></div>
+   <div class="sfoot"><p>${t("cWant")}</p><button class="btn pink" type="button" id="sWant">${t("cWantBtn")} ↗</button></div>`;
+  $$("#sBody [data-car]").forEach(b=>b.addEventListener("click",()=>{const car=b.closest(".gal").querySelector(".car");car.scrollBy({left:+b.dataset.car*(car.firstElementChild.offsetWidth+12),behavior:"smooth"});}));
+  $("#sWant").addEventListener("click",()=>{closeSheet(true);const m=$("#fMsg");if(!m.value.trim())m.value=t("seen")(cname(c));buildBrief();$("#contacto").scrollIntoView({behavior:"smooth"});});
+}
+function openSheet(id,btn){
+  openCase=id; lastFocus=btn||document.activeElement; renderSheet();
+  const s=$("#sheet"); s.hidden=false; requestAnimationFrame(()=>s.classList.add("open"));
+  document.body.classList.add("lock"); $("#sheetIn").scrollTop=0; $("#sClose").focus({preventScroll:true});
+}
+function closeSheet(skipFocus){
+  const s=$("#sheet"); s.classList.remove("open"); s.hidden=true; openCase=null;
+  document.body.classList.remove("lock");
+  if(!skipFocus&&lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+$("#sClose").addEventListener("click",()=>closeSheet());
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet();});
+document.addEventListener("keydown",e=>{
+  if(!openCase) return;
+  if(e.key==="Escape") closeSheet();
+  if(e.key==="Tab"){const f=$$("#sheet button,#sheet a[href]").filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
 
-        <a href="/latenola.html" class="card card-chica">
-          <img src="/imagenes/gandalflatenola.png" alt="Late-Nola project" class="card-img" />
-          <div class="card-titulo">Late-Nola</div>
-          <div class="card-desc">Branding and website design for Late-Nola, fun and dynamic.</div>
-        </a>
 
-        <a href="/bbva.html" class="card card-media">
-          <img src="/imagenes/bbva.png" alt="BBVA project" class="card-img" />
-          <div class="card-titulo">BBVA Case Study</div>
-          <div class="card-desc">Redesign of the BBVA Argentina app.</div>
-        </a>
+/* ===== movimiento ===== */
+const motionOK=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canIO="IntersectionObserver" in window;
+const anim=motionOK&&canIO;
+if(anim) document.documentElement.classList.add("anim");
 
-        <div class="card card-placeholder card6">
-          <div class="card-titulo">Coming Soon</div>
-          <div class="card-desc">New project on the way…</div>
-        </div>
+function splitWords(el){
+  el.setAttribute("aria-label",el.textContent.replace(/\s+/g," ").trim());
+  let i=0;
+  const walk=node=>[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){
+      const frag=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(tok=>{
+        if(!tok) return;
+        if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(tok));return;}
+        const w=document.createElement("span"); w.className="w"; w.setAttribute("aria-hidden","true");
+        const s=document.createElement("span"); s.textContent=tok; s.style.setProperty("--i",i++);
+        w.appendChild(s); frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    } else if(n.nodeType===1) walk(n);
+  });
+  walk(el);
+}
 
-        <div class="card card-placeholder card7">
-          <div class="card-titulo">Coming Soon</div>
-          <div class="card-desc">New project on the way…</div>
-        </div>
-      </div>
-    </div>
-  </main>
+let rvObs=null;
+const REVEAL=".stmt,.head,.case,.plan,.step,.swipe-hint,.pf>div,.grow,.honest,.faq-grid details,.mdemo";
+function markReveal(){
+  if(!anim) return;
+  rvObs=rvObs||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");rvObs.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px",threshold:.05});
+  $$(REVEAL).forEach(el=>{
+    if(el.classList.contains("rv")) return;
+    el.classList.add("rv");
+    el.style.setProperty("--d",Math.min([...el.parentElement.children].indexOf(el),5));
+    rvObs.observe(el);
+  });
+}
 
-<!-- EmailJS Library -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+/* demo: de sin orden a con orden */
+let demoTouched=false;
+function setDemo(st){
+  const md=$("#mdemo"); md.dataset.state=st;
+  $$("#mdemo [data-st]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.st===st)));
+  $$("#mdemo button[data-ex]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ex===md.dataset.ex)));
+  const k=st==="order"?"B":"A";
+  $("#mdNotes").innerHTML=t("notes")[md.dataset.ex][k].map(n=>`<li><b>${n[0]}</b>${n[1]}</li>`).join("");
+  $("#mdQ").textContent=st==="order"?`${t("demoBt")}: ${t("demoBq")}`:`${t("demoAt")}: ${t("demoAq")}`;
+}
+let exTimer=null;
+$$("#mdemo button[data-ex]").forEach(b=>b.addEventListener("click",()=>{
+  $("#mdemo").dataset.ex=b.dataset.ex; demoTouched=false; setDemo("chaos");
+  clearTimeout(exTimer); exTimer=setTimeout(()=>{if(!demoTouched)setDemo("order");},1600);
+}));
+$$("#mdemo [data-st]").forEach(b=>b.addEventListener("click",()=>{demoTouched=true;setDemo(b.dataset.st);}));
+if(anim){
+  const dObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){dObs.disconnect();setTimeout(()=>{if(!demoTouched)setDemo("order");},1500);}},{threshold:.7});
+  dObs.observe($("#mdemo"));
+  const sObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$("#mSteps").classList.add("on");sObs.disconnect();}},{threshold:.3});
+  sObs.observe($("#mSteps"));
+}
 
-<!-- Custom JS -->
-<script src="main.js"></script>
+/* barra de avance y sección activa */
+(()=>{
+  const prog=$("#prog"); let tick=false;
+  const upd=()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,h.scrollTop/max):0})`;tick=false;};
+  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  upd();
+  if(canIO){
+    const links=$$(".links a"), map={};
+    links.forEach(a=>map[a.getAttribute("href").slice(1)]=a);
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove("active"));const a=map[e.target.id];a&&a.classList.add("active");}}),{rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(map).forEach(id=>{const el=document.getElementById(id);el&&so.observe(el);});
+  }
+})();
+
+/* CTA fijo: aparece al pasar el hero y se esconde cuando ya estás en el contacto */
+(()=>{
+  const stk=$("#stk"), hero=$(".hero"), ct=$("#contacto"); let tick=false;
+  const upd=()=>{tick=false;const y=scrollY, past=y>hero.offsetHeight*0.8, atC=ct.getBoundingClientRect().top<innerHeight*0.6;stk.classList.toggle("show",past&&!atC&&!openCase);};
+  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener("resize",upd); upd();
+})();
+
+/* mazo de métricas */
+let deckOrder=[0,1,2,3], deckSeen=false;
+function setPos(){
+  const cards=$$("#deck .mc"); if(!cards.length) return;
+  cards.forEach(c=>{const pos=deckOrder.indexOf(+c.dataset.i);c.dataset.pos=pos;c.classList.remove("drag","hint");c.style.transform="";c.style.opacity="";c.setAttribute("aria-hidden",String(pos!==0));c.classList.toggle("on",pos===0&&(deckSeen||!anim));});
+  const top=deckOrder[0];
+  $("#dcnt").textContent=`${top+1} / ${deckOrder.length}`;
+  $$("#mTable .dots button").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.g===top)));
+}
+function fly(dir,done){
+  const c=$("#deck .mc[data-pos=\"0\"]"); if(!c) return;
+  c.classList.remove("drag","hint");
+  c.style.transform=`translateX(${dir*620}px) rotate(${dir*18}deg)`; c.style.opacity="0";
+  setTimeout(()=>{done();setPos();},motionOK?320:0);
+}
+function deckNext(dir=1){ fly(dir,()=>{deckOrder.push(deckOrder.shift());}); }
+function deckPrev(){ deckOrder.unshift(deckOrder.pop()); setPos(); }
+function deckGo(i){ if(deckOrder[0]===i) return; deckOrder=[...Array(4).keys()].map(k=>(i+k)%4); fly(-1,()=>{}); }
+function sizeDeck(){
+  const d=$("#deck"); if(!d) return;
+  const need=Math.max(...$$("#deck .mc").map(c=>c.querySelector(".mc-v").offsetHeight+c.querySelector(".mc-b").offsetHeight));
+  d.style.height=(need+36)+"px";
+}
+addEventListener("resize",sizeDeck);
+function initDeck(){
+  const deck=$("#deck"); deckOrder=[0,1,2,3];
+  setPos(); sizeDeck(); document.fonts&&document.fonts.ready&&document.fonts.ready.then(sizeDeck);
+  $$("#mTable [data-d]").forEach(b=>b.addEventListener("click",()=>{+b.dataset.d>0?deckNext(1):deckPrev();}));
+  $$("#mTable [data-g]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.g;if(deckOrder[0]===i)return;const c=$("#deck .mc[data-pos=\"0\"]");deckOrder=[...Array(4).keys()].map(k=>(i+k)%4);c.style.transform="translateX(-620px) rotate(-18deg)";c.style.opacity="0";setTimeout(setPos,motionOK?300:0);}));
+  deck.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();deckNext(1);}if(e.key==="ArrowLeft"){e.preventDefault();deckPrev();}});
+  let sx=0,drag=null,dx=0;
+  deck.addEventListener("pointerdown",e=>{const c=e.target.closest(".mc");if(!c||c.dataset.pos!=="0")return;drag=c;sx=e.clientX;dx=0;c.classList.add("drag");c.setPointerCapture(e.pointerId);});
+  deck.addEventListener("pointermove",e=>{if(!drag)return;dx=e.clientX-sx;drag.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;drag.style.opacity=String(Math.max(.35,1-Math.abs(dx)/500));});
+  const end=()=>{if(!drag)return;const c=drag;drag=null;c.classList.remove("drag");if(Math.abs(dx)>90){const dir=dx>0?1:-1;if(dir>0){deckNext(1);}else{c.style.transform="translateX(-620px) rotate(-18deg)";c.style.opacity="0";setTimeout(()=>{deckOrder.push(deckOrder.shift());setPos();},motionOK?320:0);}}else{c.style.transform="";c.style.opacity="";}};
+  deck.addEventListener("pointerup",end); deck.addEventListener("pointercancel",end);
+  if(canIO&&!deck.dataset.obs){deck.dataset.obs=1;}
+  if(anim){const dobs=new IntersectionObserver(es=>{if(es[0].isIntersecting){dobs.disconnect();deckSeen=true;setPos();const top=$("#deck .mc[data-pos=\"0\"]");top&&top.classList.add("hint");}},{threshold:.5});dobs.observe(deck);}
+}
+
+function render(){
+  document.documentElement.lang=lang;
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  $$("[data-i]").forEach(e=>{const v=t(e.dataset.i); if(typeof v==="string") e.textContent=v;});
+  $$("[data-h]").forEach(e=>{e.innerHTML=t(e.dataset.h);});
+  document.title=t("title");
+  renderTip();
+  $("#ficha").innerHTML=t("ficha").map((r,i)=>`<li style="--i:${i}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join("");
+  [1,2].forEach(n=>{const b=$("#band"+n),w=t("band"+n).map(x=>`<span>${x}</span>`).join("");b.innerHTML=`<div class="track">${w}${w}</div>`;});
+  $("#cases").innerHTML=CASES.map((c,i)=>{const d=c[lang];return `<button type="button" class="case${i===0?" feat":""}" data-case="${c.id}">
+    <div class="cv${c.img?" has-img":""}">${c.img?`<img class="im" src="${c.img}" alt="${esc(cname(c))}" loading="lazy">`:""}<span class="lab"><span>${esc(d.type)}</span>${c.id==="BBVA"?`<span class="st">${t("personal")}</span>`:""}</span><h3>${esc(cname(c))}</h3></div>
+    <div class="cb"><p>${esc(d.intro)}</p>${d.results?`<ul class="res">${d.results.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div><span class="lab" style="color:var(--muted)">${t("did")}</span><ul class="did">${d.chain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><span class="go"><span>${t("open")}</span><span aria-hidden="true">↗</span></span></div></button>`}).join("");
+  $$("[data-case]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.case,b)));
+  $("#plans").innerHTML=SERVICES.map(s=>{const c=t(s.id);return `<article class="plan${s.top?" top":""}" data-card="${s.id}">
+    <div class="pv">${PV[s.id]}<span class="tb2">${c.t}</span></div>
+    <div class="tb" aria-hidden="true"><i style="--p:${PROG[s.id]}%"></i></div>
+    <h3>${c.n}</h3><p class="for">${c.f}</p>
+    ${SHOW_PRICES?`<div class="price"><small>${t("from")} ${CUR}</small><b data-v="${s.price}">${fmt(s.price)}</b></div>`:""}
+    <ul>${c.i.map((i,k)=>`<li class="${k>=3?"more":""}">${i}</li>`).join("")}</ul>
+    <button type="button" class="tgl" aria-expanded="false" data-all="${t("seeAll")}" data-less="${t("seeLess")}">${t("seeAll")} +</button>
+    <a class="btn" href="#contacto" data-pick="${s.id}">${t("ask")}</a></article>`}).join("");
+  $$(".plan .tgl").forEach(b=>b.addEventListener("click",()=>{const pl=b.closest(".plan"),o=pl.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.textContent=(o?b.dataset.less+" −":b.dataset.all+" +");}));
+  $$(".plan").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a,button"))return;$("#fSvc").value=c.dataset.card;buildBrief();$("#contacto").scrollIntoView({behavior:"smooth"});}));
+  if(anim&&SHOW_PRICES){const po=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;po.unobserve(e.target);const el=e.target,v=+el.dataset.v,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/900),ease=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(v*ease));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.6});$$(".plan .price b[data-v]").forEach(b=>po.observe(b));}
+  $("#extras").innerHTML=t("extras");
+  $("#mSteps").innerHTML=t("mSteps").map((s,i)=>`<li class="step"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
+  $("#mTable").innerHTML=`<div class="deckw"><div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${t("mDeckL")}">${t("mRows").map((r,i)=>`<article class="mc" data-i="${i}"><div class="mc-v">${MV[i]}</div><div class="mc-b"><h3>${r[0]}</h3><span class="tg2">${t("mMain")}</span><p class="m1">${t("mShort")[i]}</p><span class="lab2">${t("mMore")}</span><ul class="chips">${MCHIPS[lang][i].map(c=>`<li>${c}</li>`).join("")}</ul></div></article>`).join("")}</div><div class="deck-ctl"><button type="button" class="nb" data-d="-1" aria-label="${lang==="es"?"Anterior":"Previous"}">←</button><span class="cnt" id="dcnt" aria-live="polite"></span><button type="button" class="nb" data-d="1" aria-label="${lang==="es"?"Siguiente":"Next"}">→</button><div class="dots">${t("mRows").map((r,i)=>`<button type="button" data-g="${i}">${r[0]}</button>`).join("")}</div></div><p class="swipe-hint">${t("mHint")}</p></div>`;
+  initDeck();
+  $("#nowList").innerHTML=t("now").map(x=>`<li>${x}</li>`).join("");
+  $("#nextList").innerHTML=t("next").map(x=>`<li>${x}</li>`).join("");
+  const g=t("grow");
+  $("#grow").hidden=!SHOW_GROW;
+  if(SHOW_GROW) $("#grow").innerHTML=`<div class="col"><h3>${g.n}</h3><p class="for">${g.f}</p><div class="price"><small>${t("from")} ${CUR}</small><b>${fmt(GROW_PRICE)}</b><small>${t("perMonth")}</small></div><div class="time">${g.t}</div></div><div class="col"><ul>${g.i.map(i=>`<li>${i}</li>`).join("")}</ul><a class="btn" href="#contacto" data-pick="grow">${t("growBtn")}</a></div>`;
+  $("#steps").innerHTML=t("steps").map((s,i)=>`<li class="step"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
+  $("#faqList").innerHTML=t("faq").map((f,i)=>`<details${i===0?" open":""}><summary>${f[0]}<b aria-hidden="true">+</b></summary><p>${f[1]}</p></details>`).join("");
+  const sel=$("#fSvc"), cur=sel.value;
+  sel.innerHTML=SERVICES.map(s=>`<option value="${s.id}">${t(s.id).n}</option>`).join("")+(SHOW_GROW?`<option value="grow">${t("grow").n}</option>`:"")+`<option value="other">${t("other")}</option>`;
+  if(cur) sel.value=cur;
+  $$("[data-pick]").forEach(a=>a.addEventListener("click",()=>{sel.value=a.dataset.pick;buildBrief();}));
+  $("#mailTxt").textContent=EMAIL;
+  if(openCase) renderSheet();
+  buildBrief();
+  if(anim) splitWords($("#h1"));
+  setDemo($("#mdemo").dataset.state);
+  markReveal();
+}
+
+function svcLabel(){const v=$("#fSvc").value;return v==="other"?t("other"):t(v).n;}
+function buildBrief(){
+  const msg=$("#fMsg").value.trim();
+  $("#brief").textContent=[t("greet")($("#fName").value.trim()),t("want")(svcLabel()),"",t("about"),msg||t("empty")].join("\n");
+  $("#mailLink").href=`mailto:${EMAIL}?subject=${encodeURIComponent("dim•ar — "+svcLabel())}&body=${encodeURIComponent($("#brief").textContent)}`;
+}
+["#fName","#fSvc","#fMsg"].forEach(s=>$(s).addEventListener("input",buildBrief));
+$("#form").addEventListener("submit",e=>{e.preventDefault();buildBrief();$("#brief").scrollIntoView({block:"nearest",behavior:"smooth"});});
+
+async function copy(text,okEl,node){
+  let done=false;
+  try{await navigator.clipboard.writeText(text);done=true;}catch(e){}
+  if(!done&&node){const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);}
+  okEl.textContent=done?t("copied"):t("copyFail");
+  setTimeout(()=>okEl.textContent="",2200);
+}
+$("#copyBrief").addEventListener("click",()=>copy($("#brief").textContent,$("#ok1"),$("#brief")));
+$("#copyMail").addEventListener("click",()=>copy(EMAIL,$("#ok2"),$("#mailTxt")));
+
+$$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("dimar-lang",lang)}catch(e){}render();}));
+try{const s=localStorage.getItem("dimar-lang"); if(s==="es"||s==="en") lang=s; else lang=(navigator.language||"es").toLowerCase().startsWith("es")?"es":"en";}catch(e){}
+$("#yr").textContent=new Date().getFullYear();
+render();
+</script>
 
 </body>
 </html>
